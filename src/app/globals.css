@@ -674,6 +674,37 @@ body {
   transform: rotateY(360deg);
 }
 
+/* Directional staggered tab reveal inside ThemePicker (Colors <-> Canvas) */
+@keyframes fjw-tab-in-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fjw-tab-in-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-tab-in-right {
+  animation: fjw-tab-in-right 280ms var(--ease-out) both;
+}
+
+.animate-tab-in-left {
+  animation: fjw-tab-in-left 280ms var(--ease-out) both;
+}
+
 /* Reduced Motion Guarantee (explicit user toggle data-motion="reduced") */
 [data-motion="reduced"] *,
 [data-motion="reduced"] *::before,
