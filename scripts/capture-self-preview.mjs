@@ -31,15 +31,23 @@ async function waitForServer(url, timeoutMs = 20000) {
 async function freezeRoleLabel(page) {
   await page.evaluate(() => {
     const roleWrap = document.querySelector('#home [aria-label^="Role:"]');
-    const dot = roleWrap?.querySelector('span:first-child');
-    const txt = roleWrap?.querySelector('span:nth-child(2)');
-    if (dot instanceof HTMLElement) dot.style.transform = 'none';
+    if (!(roleWrap instanceof HTMLElement)) return;
+    roleWrap.style.opacity = '1';
+    roleWrap.style.transform = 'none';
+    const children = Array.from(roleWrap.children);
+    const dot = children[0];
+    const txt = children[children.length - 1];
+    if (dot instanceof HTMLElement) {
+      dot.style.transform = 'none';
+      dot.style.opacity = '1';
+    }
     if (txt instanceof HTMLElement) {
       txt.style.clipPath = 'inset(0 0% 0 0)';
+      txt.style.opacity = '1';
       txt.textContent = 'Software & Fullstack Engineer';
     }
   });
-  await page.waitForTimeout(120);
+  await page.waitForTimeout(150);
 }
 
 async function saveWebp(buffer, filename) {
@@ -63,18 +71,26 @@ try {
     const page = await ctx.newPage();
     await page.goto('http://127.0.0.1:4175/', { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !document.querySelector('.fjw-loader'), { timeout: 6000 });
+    await page.evaluate(() => {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.setAttribute('data-palette', 'default');
+    });
     await page.waitForTimeout(800);
     await freezeRoleLabel(page);
     await saveWebp(await page.screenshot({ type: 'png' }), 'project-002-cover.webp');
 
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(700);
     await saveWebp(await page.screenshot({ type: 'png' }), 'project-002-contact.webp');
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(350);
     await page.getByRole('button', { name: /Switch to light mode/i }).click();
-    await page.waitForTimeout(700);
+    await page.evaluate(() => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      document.dispatchEvent(new MouseEvent('mouseleave'));
+    });
+    await page.waitForTimeout(750);
     await freezeRoleLabel(page);
     await saveWebp(await page.screenshot({ type: 'png' }), 'project-002-light.webp');
 
