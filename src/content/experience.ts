@@ -1,7 +1,7 @@
 import type { Experience } from './schema';
 
 /**
- * Daftar pengalaman (bebas em/en-dash di semua teks publik; hyphen baku diperbolehkan).
+ * Daftar pengalaman (bebas tanda hubung/strip -, –, — di semua teks publik).
  * - Kategori Work tetap tampil dengan kartu placeholder hingga ada item `published: true`.
  * - Tambah multi foto lewat array `images: [{ src, caption }]`.
  */

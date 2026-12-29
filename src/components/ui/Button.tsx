@@ -88,10 +88,10 @@ function ButtonInner({
     <>
       {hasFill && hoverEffect === 'katana' ? (
         <>
-          {/* Leading ruby afterimage layer */}
+          {/* Leading bright accent afterimage layer */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-[120%] skew-x-[-16deg] bg-[#d92638]/55 opacity-0 transition-[transform,opacity] duration-300 ease-[var(--ease-out)] group-hover/btn:translate-x-0 group-hover/btn:opacity-100"
+            className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-[120%] skew-x-[-16deg] bg-[rgba(var(--accent-bright-rgb),0.55)] opacity-0 transition-[transform,opacity] duration-300 ease-[var(--ease-out)] group-hover/btn:translate-x-0 group-hover/btn:opacity-100"
           />
           {/* Solid luxury crimson blade fill */}
           <span
@@ -108,10 +108,10 @@ function ButtonInner({
 
       {hasFill && hoverEffect === 'splash' ? (
         <>
-          {/* Outer translucent ruby shockwave ring expanding from cursor entry point */}
+          {/* Outer translucent accent shockwave ring expanding from cursor entry point */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute h-[280%] w-[280%] -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-[#d92638]/40 opacity-0 transition-[transform,opacity] duration-400 ease-[var(--ease-out)] group-hover/btn:scale-100 group-hover/btn:opacity-100"
+            className="pointer-events-none absolute h-[280%] w-[280%] -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-[rgba(var(--accent-bright-rgb),0.40)] opacity-0 transition-[transform,opacity] duration-400 ease-[var(--ease-out)] group-hover/btn:scale-100 group-hover/btn:opacity-100"
             style={{
               left: 'var(--splash-x, 50%)',
               top: 'var(--splash-y, 50%)',

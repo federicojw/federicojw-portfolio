@@ -17,6 +17,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { playKatanaSring } from '@/lib/audio';
 import { ensureGsapPlugins, gsap, ScrollTrigger } from '@/lib/gsap';
 import { getDiagonalKatanaMetrics } from '@/lib/katanaGeometry';
+import { shufflePaletteOnDom } from '@/lib/palettes';
 
 interface RouteTransitionContextValue {
   navigate: (href: string) => void;
@@ -58,6 +59,7 @@ export function TransitionProvider({ children }: TransitionProviderProps) {
   const pendingRevealRef = useRef(false);
   const pendingHashRef = useRef<string | null>(null);
   const targetPathRef = useRef<string | null>(null);
+  const prevPathnameRef = useRef<string>(pathname);
   const curtainSealedRef = useRef(false);
   const routeArrivedRef = useRef(false);
   const safetyTimerRef = useRef<number | undefined>(undefined);
@@ -179,6 +181,9 @@ export function TransitionProvider({ children }: TransitionProviderProps) {
     let frame2 = 0;
     const frame1 = window.requestAnimationFrame(() => {
       frame2 = window.requestAnimationFrame(() => {
+        // Swap to a fresh shuffled palette while the diagonal curtains still seal 100% of the screen
+        // -> zero flash, zero double-slash, katana blade opens directly in the new theme!
+        shufflePaletteOnDom();
         ScrollTrigger.refresh();
         scrollToPendingHash();
         runReveal();
@@ -191,10 +196,19 @@ export function TransitionProvider({ children }: TransitionProviderProps) {
   }, [runReveal, scrollToPendingHash]);
 
   useEffect(() => {
+    const didChangePath = prevPathnameRef.current !== pathname;
+    prevPathnameRef.current = pathname;
+
     if (pendingRevealRef.current && targetPathRef.current === pathname) {
       routeArrivedRef.current = true;
       return tryRevealIfReady();
     }
+
+    // Also shuffle cleanly on browser Back/Forward navigation that bypasses TransitionLink
+    if (didChangePath && !isTransitioningRef.current) {
+      shufflePaletteOnDom();
+    }
+
     return undefined;
   }, [pathname, tryRevealIfReady]);
 
@@ -212,6 +226,9 @@ export function TransitionProvider({ children }: TransitionProviderProps) {
       const targetHash = rawHash || null;
 
       if (reducedMotion || targetPath === pathname) {
+        if (targetPath !== pathname) {
+          shufflePaletteOnDom();
+        }
         router.push(href);
         return;
       }
@@ -345,14 +362,14 @@ export function TransitionProvider({ children }: TransitionProviderProps) {
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, transparent 0%, rgba(139, 13, 26, 0.48) 34%, rgba(217, 38, 56, 0.85) 50%, rgba(139, 13, 26, 0.48) 66%, transparent 100%)',
+                'linear-gradient(180deg, transparent 0%, rgba(var(--accent-rgb), 0.48) 34%, rgba(var(--accent-bright-rgb), 0.85) 50%, rgba(var(--accent-rgb), 0.48) 66%, transparent 100%)',
             }}
           />
           <div
             className="relative h-[3px] w-full"
             style={{
               background:
-                'linear-gradient(270deg, #8B0D1A 0%, #F5F2ED 30%, #FFFFFF 65%, #F5F2ED 88%, transparent 100%)',
+                'linear-gradient(270deg, var(--accent) 0%, #F5F2ED 30%, #FFFFFF 65%, #F5F2ED 88%, transparent 100%)',
             }}
           />
         </div>

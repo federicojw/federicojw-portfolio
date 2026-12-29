@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePalette } from '@/hooks/usePalette';
 import { usePointerFine } from '@/hooks/usePointerFine';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/cn';
 import { gsap } from '@/lib/gsap';
+import { getPaletteById } from '@/lib/palettes';
 
 type RGB = [number, number, number];
 
@@ -174,21 +176,6 @@ void main() {
   outColor = vec4(mix(uBackground, col, alpha), 1.0);
 }`;
 
-const PALETTE: Record<'dark' | 'light', { bg: RGB; horizon: RGB; wave: RGB; crest: RGB }> = {
-  dark: {
-    bg: [0.043, 0.043, 0.043], // Exact #0B0B0B obsidian canvas
-    horizon: [0.16, 0.16, 0.175],
-    wave: [0.64, 0.635, 0.67],
-    crest: [0.96, 0.95, 0.93],
-  },
-  light: {
-    bg: [0.961, 0.949, 0.929], // Exact #F5F2ED off-white canvas
-    horizon: [0.14, 0.145, 0.165], // Deep charcoal-ink silk horizon
-    wave: [0.045, 0.048, 0.06], // Rich dark charcoal silk waves in light mode
-    crest: [0.27, 0.28, 0.31], // Graphite sheen crest
-  },
-};
-
 function compileShader(
   gl: WebGL2RenderingContext,
   type: number,
@@ -264,13 +251,19 @@ interface SilkBackgroundProps {
 export function SilkBackground({ className }: SilkBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const theme = useTheme();
+  const palette = usePalette();
   const themeRef = useRef(theme);
+  const paletteRef = useRef(palette);
   const reducedMotion = useReducedMotion();
   const pointerFine = usePointerFine();
 
   useEffect(() => {
     themeRef.current = theme;
   }, [theme]);
+
+  useEffect(() => {
+    paletteRef.current = palette;
+  }, [palette]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -395,8 +388,8 @@ export function SilkBackground({ className }: SilkBackgroundProps) {
     const swells: SwellPoint[] = [];
     const swellBuffer = new Float32Array(MAX_SWELLS * 3);
 
-    // Smoothly interpolated color state so Dark <-> Light morphs like liquid silk
-    const initPal = PALETTE[themeRef.current];
+    // Smoothly interpolated color state so Dark <-> Light & Palettes morph like liquid silk
+    const initPal = getPaletteById(paletteRef.current).silk[themeRef.current];
     const curBg: RGB = [...initPal.bg];
     const curHorizon: RGB = [...initPal.horizon];
     const curWave: RGB = [...initPal.wave];
@@ -462,7 +455,7 @@ export function SilkBackground({ className }: SilkBackgroundProps) {
       }
 
       const currentTheme = themeRef.current;
-      const pal = PALETTE[currentTheme];
+      const pal = getPaletteById(paletteRef.current).silk[currentTheme];
       const isLight = currentTheme === 'light';
       const themeLerp = reducedMotion ? 1 : 1 - Math.pow(1 - 0.1, dt * 60);
 

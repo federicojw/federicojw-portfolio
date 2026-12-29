@@ -65,10 +65,10 @@ const BRAND_HOVER: Record<
     arrow: 'group-hover:text-[#1884FF]',
   },
   email: {
-    card: 'hover:border-[#8B0D1A] hover:bg-[#8B0D1A]/18 hover:shadow-[0_12px_28px_-10px_rgba(168,18,34,0.58)]',
-    fill: 'bg-[#8B0D1A]',
-    iconText: 'group-hover:text-[#F5F2ED]',
-    arrow: 'group-hover:text-[#D92638]',
+    card: 'hover:border-accent hover:bg-accent-soft hover:shadow-[0_12px_28px_-10px_var(--accent-glow)]',
+    fill: 'bg-accent',
+    iconText: 'group-hover:text-accent-foreground',
+    arrow: 'group-hover:text-accent-text',
   },
   whatsapp: {
     card: 'hover:border-[#25D366] hover:bg-[#25D366]/16 hover:shadow-[0_12px_28px_-10px_rgba(37,211,102,0.55)]',

@@ -137,7 +137,7 @@ export function LearningSection({ education, credentials }: LearningSectionProps
                         className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 opacity-0 transition-opacity duration-350 group-hover/cred:opacity-60"
                         style={{
                           background:
-                            'radial-gradient(circle, rgba(139, 13, 26, 0.45) 0%, transparent 70%)',
+                            'radial-gradient(circle, rgba(var(--accent-rgb), 0.45) 0%, transparent 70%)',
                         }}
                       />
 

@@ -15,9 +15,9 @@ import {
 } from '@/content';
 import { buildSiteJsonLd, serializeJsonLd } from '@/lib/jsonLd';
 
-const EM_EN_DASH_PATTERN = /[–—]/;
+const DASH_PATTERN = /[-–—]/;
 
-describe('content layer validation, security & em/en-dash rules', () => {
+describe('content layer validation, security & zero-dash rules', () => {
   it('filters out unpublished projects, exposes all experience categories, and uses clean portfolio slug', () => {
     expect(projects.length).toBeGreaterThanOrEqual(3);
     expect(projects.every((p) => p.published)).toBe(true);
@@ -46,7 +46,7 @@ describe('content layer validation, security & em/en-dash rules', () => {
     expect(skills[1]?.items).toContain('FastAPI');
   });
 
-  it('enforces ZERO em/en-dashes (–, —) across all visible public copy while allowing standard hyphens', () => {
+  it('enforces ZERO dashes/hyphens (-, –, —) across all visible public copy', () => {
     const visibleStrings: string[] = [
       profile.name,
       profile.role,
@@ -85,7 +85,7 @@ describe('content layer validation, security & em/en-dash rules', () => {
       ...credentials.flatMap((c) => [c.title, c.issuer, c.issued, c.note ?? '']),
     ];
 
-    const offenders = visibleStrings.filter((text) => EM_EN_DASH_PATTERN.test(text));
+    const offenders = visibleStrings.filter((text) => DASH_PATTERN.test(text));
     expect(offenders).toEqual([]);
   });
 

@@ -459,7 +459,7 @@ export function HeroSection({ profile, heroSocials }: HeroSectionProps) {
                 className="pointer-events-none absolute -inset-x-12 -bottom-6 -top-8 -z-10"
                 style={{
                   background:
-                    'radial-gradient(ellipse 56% 58% at 54% 48%, rgba(168, 18, 34, 0.52) 0%, rgba(139, 13, 26, 0.24) 44%, transparent 74%)',
+                    'radial-gradient(ellipse 56% 58% at 54% 48%, rgba(var(--accent-bright-rgb), 0.52) 0%, rgba(var(--accent-rgb), 0.24) 44%, transparent 74%)',
                 }}
               />
 
@@ -477,7 +477,7 @@ export function HeroSection({ profile, heroSocials }: HeroSectionProps) {
                   alt={profile.name}
                   loading="eager"
                   decoding="sync"
-                  className="h-full w-full object-contain object-bottom drop-shadow-[0_18px_46px_rgba(139,13,26,0.36)]"
+                  className="h-full w-full object-contain object-bottom drop-shadow-[0_18px_46px_var(--accent-glow)]"
                 />
               </div>
             </div>

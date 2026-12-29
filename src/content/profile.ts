@@ -1,7 +1,7 @@
 import type { Profile } from './schema';
 
 /**
- * Profile & main copy (free of em/en-dashes; standard English hyphens allowed).
+ * Profile & main copy (free of dashes/hyphens across all visible public text).
  */
 export const profileData: Profile = {
   name: 'Federico Justian Wijono',
@@ -19,7 +19,7 @@ export const profileData: Profile = {
     'Portfolio of Federico Justian Wijono (Fico), Software & Fullstack Engineer building scalable web, backend, and mobile applications.',
   bio: [
     "I'm Federico Justian Wijono, or Fico. I'm pursuing a Master of Computer Science (Master Track) at BINUS University, focusing on Software Engineering, Fullstack Web, and Mobile Development.",
-    'I build responsive web interfaces with modern JavaScript frameworks alongside scalable backend services and relational databases. I also explore cross-platform mobile apps with Flutter and AI-powered tools, grounded in solid fundamentals in algorithms, data structures, and software engineering.',
+    'I build responsive web interfaces with modern JavaScript frameworks alongside scalable backend services and relational databases. I also explore mobile apps with Flutter and practical AI tools, grounded in solid fundamentals in algorithms, data structures, and software engineering.',
     'Beyond code, practical leadership and live production experience shaped how I work under pressure. From coordinating student divisions in OSIS and serving in the BINUS University Volleyball Club across training, event hosting, and VBIC finance to running live multimedia and stage lighting for major events, I value clear communication and reliable execution.',
   ],
   expertise: ['Software Engineering', 'Fullstack Web Development', 'Mobile Development'],

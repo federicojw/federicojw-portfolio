@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('federicojw-portfolio E2E & Polish Verification', () => {
-  test('renders all sections cleanly without console errors, em/en-dashes, or horizontal overflow', async ({
+  test('renders all sections cleanly without console errors, dashes, or horizontal overflow', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -77,12 +77,15 @@ test.describe('federicojw-portfolio E2E & Polish Verification', () => {
       .evaluate((el) => getComputedStyle(el).resize);
     expect(textareaResize).toBe('none');
 
-    // Global em/en-dash guard on visible prose (standard English hyphens & date ranges are allowed)
+    // Global zero-dash/hyphen guard on visible prose (date ranges like "2025 - Present" are explicitly allowed)
     const visibleProse = await page.evaluate(() => {
       const ids = ['home', 'work', 'about', 'experience', 'skills', 'learning'];
-      return ids.map((id) => document.getElementById(id)?.innerText ?? '').join('\n');
+      return ids
+        .map((id) => document.getElementById(id)?.innerText ?? '')
+        .join('\n')
+        .replace(/\b(?:[A-Z][a-z]{2}\s)?\d{4}\s-\s(?:[A-Z][a-z]{2}\s)?(?:\d{4}|Present)\b/g, '');
     });
-    expect(visibleProse).not.toMatch(/[–—]/);
+    expect(visibleProse).not.toMatch(/[-–—]/);
 
     expect(errors).toEqual([]);
   });
@@ -129,7 +132,11 @@ test.describe('federicojw-portfolio E2E & Polish Verification', () => {
     const h1Color = await page
       .locator('#home h1')
       .evaluate((el) => getComputedStyle(el).color);
-    expect(h1Color).toBe('rgb(11, 11, 11)');
+    const rgbMatch = h1Color.match(/\d+/g)?.map(Number) ?? [255, 255, 255];
+    // Every curated light palette uses high-contrast deep dark ink
+    expect(rgbMatch[0]).toBeLessThan(85);
+    expect(rgbMatch[1]).toBeLessThan(85);
+    expect(rgbMatch[2]).toBeLessThan(110);
 
     await expect(
       page.locator('a[href="https://www.facebook.com/federico.jw"]'),

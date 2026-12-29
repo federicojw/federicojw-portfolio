@@ -14,7 +14,7 @@ interface AboutSectionProps {
 const FOCUS_META: Record<string, { subtitle: string; icon: 'cpu' | 'layers' | 'mobile' }> = {
   'Software Engineering': { subtitle: 'Systems, algorithms & architecture', icon: 'cpu' },
   'Fullstack Web Development': { subtitle: 'Frontend UI, APIs & databases', icon: 'layers' },
-  'Mobile Development': { subtitle: 'Cross-platform Flutter apps', icon: 'mobile' },
+  'Mobile Development': { subtitle: 'Flutter mobile apps', icon: 'mobile' },
 };
 
 function FocusIcon({ kind }: { kind: 'cpu' | 'layers' | 'mobile' }) {
@@ -75,7 +75,7 @@ export function AboutSection({ profile, primaryEducation }: AboutSectionProps) {
                 className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-400 group-hover/about:opacity-100"
                 style={{
                   background:
-                    'radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(168, 18, 34, 0.22) 0%, rgba(139, 13, 26, 0.08) 42%, transparent 72%)',
+                    'radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(var(--accent-bright-rgb), 0.22) 0%, rgba(var(--accent-rgb), 0.08) 42%, transparent 72%)',
                 }}
               />
 

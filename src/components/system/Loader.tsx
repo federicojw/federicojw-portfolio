@@ -199,12 +199,12 @@ export function Loader() {
             transform: 'scaleX(0)',
           }}
         >
-          {/* Feathered crimson aura band */}
+          {/* Feathered accent aura band */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, transparent 0%, rgba(139, 13, 26, 0.48) 34%, rgba(217, 38, 56, 0.85) 50%, rgba(139, 13, 26, 0.48) 66%, transparent 100%)',
+                'linear-gradient(180deg, transparent 0%, rgba(var(--accent-rgb), 0.48) 34%, rgba(var(--accent-bright-rgb), 0.85) 50%, rgba(var(--accent-rgb), 0.48) 66%, transparent 100%)',
             }}
           />
           {/* Solid razor-thin steel edge */}
@@ -212,7 +212,7 @@ export function Loader() {
             className="relative h-[3px] w-full"
             style={{
               background:
-                'linear-gradient(270deg, #8B0D1A 0%, #F5F2ED 30%, #FFFFFF 65%, #F5F2ED 88%, transparent 100%)',
+                'linear-gradient(270deg, var(--accent) 0%, #F5F2ED 30%, #FFFFFF 65%, #F5F2ED 88%, transparent 100%)',
             }}
           />
         </div>

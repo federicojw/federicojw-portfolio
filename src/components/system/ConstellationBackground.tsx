@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePalette } from '@/hooks/usePalette';
 import { usePointerFine } from '@/hooks/usePointerFine';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/cn';
+import { getPaletteById } from '@/lib/palettes';
 
 const VERTEX_SHADER = `#version 300 es
 in vec2 aPosition;
@@ -264,13 +266,19 @@ export function ConstellationBackground({
 }: ConstellationBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const theme = useTheme();
+  const palette = usePalette();
   const themeRef = useRef(theme);
+  const paletteRef = useRef(palette);
   const reducedMotion = useReducedMotion();
   const pointerFine = usePointerFine();
 
   useEffect(() => {
     themeRef.current = theme;
   }, [theme]);
+
+  useEffect(() => {
+    paletteRef.current = palette;
+  }, [palette]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -446,8 +454,9 @@ export function ConstellationBackground({
         pulseBuffer[i * 4 + 3] = p.active;
       }
 
-      const isDark = themeRef.current === 'dark';
-      const fg: [number, number, number] = isDark ? [0.92, 0.92, 0.95] : [0.09, 0.09, 0.12];
+      const currentTheme = themeRef.current;
+      const isDark = currentTheme === 'dark';
+      const fg = getPaletteById(paletteRef.current).constellation[currentTheme];
 
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);

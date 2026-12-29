@@ -17,7 +17,7 @@
 </p>
 
 <p>
-  Obsidian monochrome palette with deep crimson accents, custom raw WebGL2 shaders, unified 60fps GSAP + Lenis motion, and verified custom-domain email delivery via Resend.
+  Dynamic 9-palette dark & light theme engine with seamless anti-repeat auto-shuffle, custom raw WebGL2 shaders, unified 60fps GSAP + Lenis motion, and verified custom-domain email delivery via Resend.
 </p>
 
 <br />
@@ -54,15 +54,19 @@
 
 This repository powers **[www.federicojw.my.id](https://www.federicojw.my.id)** — the personal developer portfolio of **Federico Justian Wijono (Fico)**, Master of Computer Science (Master Track) student at BINUS University focusing on **Software Engineering**, **Fullstack Web**, and **Mobile Development**.
 
-### Color Tokens
+### Color Tokens & 9 Curated Theme Palettes
 
-| Token | Dark Mode | Light Mode | Role |
+Built on a full CSS custom-property token architecture (`--bg`, `--bg-elevated`, `--text`, `--accent`, `--accent-text`, `--accent-rgb`, `--accent-bright-rgb`, plus synced WebGL2 shader uniforms) supporting **9 Dark & Light palettes**:
+
+`Crimson Obsidian` · `Zir Electric Blue` · `Velvet Scarlet` · `Berry Rose` · `Ocean Frost` · `Monochrome Stealth` · `Caesar Burgundy` · `Elan Crimson` · `Nordic Slate`
+
+| Base Token (`Crimson Obsidian`) | Dark Mode | Light Mode | Role |
 | :--- | :---: | :---: | :--- |
 | `--bg` | `#0B0B0B` | `#F5F2ED` | Primary obsidian / warm off-white canvas |
 | `--bg-elevated` | `#141213` | `#FBF9F6` | Elevated glass surfaces & Contact curtain |
 | `--text` | `#F5F2ED` | `#0B0B0B` | Primary high-contrast typography |
-| `--accent` | `#8B0D1A` | `#8B0D1A` | Deep Crimson Red (buttons, slashes, active borders) |
-| `--accent-text` | `#D92638` | `#8B0D1A` | High-contrast ruby tint for small dark-mode metadata (>5.2:1) |
+| `--accent` | `#8B0D1A` | `#8B0D1A` | Primary accent (buttons, slashes, active borders) |
+| `--accent-text` | `#D92638` | `#8B0D1A` | High-contrast accent tint for small dark-mode metadata (>5.2:1) |
 
 ### Typography
 - **Display & Headings:** `Unbounded` (500–800) via `next/font/google`
@@ -72,15 +76,16 @@ This repository powers **[www.federicojw.my.id](https://www.federicojw.my.id)** 
 
 ## Key Features & Motion
 
-- **Corner-to-Corner Diagonal Katana Slashes:** GPU-composited Top-Right → Bottom-Left katana beams paired with synchronized katana audio across initial preloader, `/projects/[slug]` route transitions, and Dark ↔ Light theme switches.
-- **Laser-Scanner Role Switcher:** Animated Hero role dot that sweeps left-to-right erasing the active title, pops in a silent crimson shockwave + micro-spark burst, and reveals the next role cleanly.
-- **Raw WebGL2 SilkWaves & Constellation Canvases:** Custom GLSL SilkWaves shader with mouse POV parallax & click ripples behind `<main>`, paired with an interactive Constellation node canvas behind Contact.
+- **Dynamic 9-Palette Theme Engine & Seamless Auto-Shuffle:** Anti-repeat palette shuffle runs pre-paint on every visit and refresh (`theme-init.js`) and swaps behind sealed diagonal curtains on route transitions (`RouteTransition`) with zero flash or double slashes, paired with a staggered `Theme` dropdown picker in the Navbar that morphs WebGL2 shaders, katana beams, spotlights, and buttons in unison.
+- **Corner-to-Corner Diagonal Katana Slashes:** GPU-composited Top-Right → Bottom-Left katana beams paired with synchronized katana audio across initial preloader, `/projects/[slug]` route transitions, palette selections, and Dark ↔ Light mode switches.
+- **Laser-Scanner Role Switcher:** Animated Hero role dot that sweeps left-to-right erasing the active title, pops in a silent accent shockwave + micro-spark burst, and reveals the next role cleanly.
+- **Raw WebGL2 SilkWaves & Constellation Canvases:** Custom GLSL SilkWaves shader with mouse POV parallax & click ripples behind `<main>`, paired with an interactive Constellation node canvas behind Contact — both dynamically synced to the active theme and palette.
 - **Tactile Micro-Interactions:**
-  - Dual-layer katana crimson sweep + specular glint + label swap on primary CTAs
-  - Cursor-origin crimson splash on secondary buttons, chips, and filter tabs
-  - Pointer-tracking crimson spotlight + top highlight beam across **About**, **Experience**, and **Tech Stack** cards
+  - Dual-layer katana sweep + specular glint + label swap on primary CTAs
+  - Cursor-origin accent splash on secondary buttons, chips, and filter tabs
+  - Pointer-tracking spotlight + top highlight beam across **About**, **Experience**, and **Tech Stack** cards
   - Dual-layer vertical slide-up icons on Core Focus, Tech Stack, and Certification cards
-  - Staggered dropdown navigation drawer on mobile viewports
+  - Staggered dropdown navigation drawer on mobile viewports & Theme dropdown on desktop/mobile
 - **Sticky Curtain-Reveal Footer:** Sticky bottom curtain reveal on desktop (`lg+`) that switches automatically to natural vertical scrolling on mobile viewports so Contact content never clips.
 - **Looping Horizontal Projects Showcase:** Auto-advancing 3D-tilted carousel with blurred side previews, directional controls, statically generated `/projects/[slug]` case studies, and direct anchor scroll restoration back to `#work`.
 
@@ -93,7 +98,7 @@ This repository powers **[www.federicojw.my.id](https://www.federicojw.my.id)** 
 | **Unified Single Ticker** | Lenis (`autoRaf: false`), GSAP `ScrollTrigger`, and `SilkBackground` WebGL2 run in lockstep on one `gsap.ticker` loop — zero competing `requestAnimationFrame` tearing. |
 | **Smart GPU Budgeting** | `SilkBackground` renders at `0.72×` internal resolution (~48% fewer fragment pixels, upscaled bilinearly) and both WebGL2 canvases auto-pause via `IntersectionObserver` when offscreen or hidden. |
 | **Zero-Reflow Scroll Spy** | `Navbar` caches section offsets on mount/resize/tab-switch, evaluates in `requestAnimationFrame`, updates React state only on section change, and pauses URL updates during route transitions. |
-| **Zero-Flash Theme Switch** | Atomic `data-theme` swap mid-slash via pre-hydration `theme-init.js` with zero wildcard `* { transition }` repaint storms and GPU-composited `transform + opacity` rendering. |
+| **Zero-Flash Theme & Palette Switch** | Pre-hydration `theme-init.js` initializes Dark/Light mode and anti-repeat shuffled `data-palette` before first paint; live swaps run atomically mid-katana slash with zero wildcard `* { transition }` repaint storms. |
 | **Native Curtain Clip** | CSS `overflow: clip` on `<main>` replaces heavy full-page `clip-path` raster masks while keeping `position: sticky` active. |
 | **Isolated Transform Layers** | Hero ScrollTrigger outro and pointer parallax run on nested isolated wrapper refs so portrait frames never conflict or jitter. |
 
@@ -120,14 +125,14 @@ src/
 ├── app/
 │   ├── api/contact/route.ts       # Resend serverless email route (Zod, rate limit, honeypot, retry)
 │   ├── projects/[slug]/page.tsx   # SSG project case studies with shared route-aware Navbar
-│   ├── globals.css                # Design tokens (#0B0B0B / #8B0D1A / #F5F2ED) & keyframes
+│   ├── globals.css                # Design tokens (9 Dark/Light palettes) & keyframes
 │   ├── layout.tsx                 # Fonts, metadata, JSON-LD, Loader, ThemeSlash, Cursor, SmoothScroll
 │   └── page.tsx                   # Home composition + sticky curtain-reveal footer
 ├── components/
 │   ├── motion/                    # SmoothScroll, Reveal, SplitReveal, Magnetic, HoverSwapText
 │   ├── project/                   # ProjectCarousel & dynamic ProjectLinks
 │   ├── sections/                  # Navbar, Hero, Work, About, Experience, Skills, Learning, ContactFooter
-│   ├── system/                    # Loader, RouteTransition, ThemeToggle, ThemeSlashEffect, Silk & Constellation WebGL2, Cursor
+│   ├── system/                    # Loader, RouteTransition, ThemePicker, ThemeToggle, ThemeSlashEffect, Silk & Constellation WebGL2, Cursor
 │   └── ui/                        # Button (katana & cursor-splash), Chip, AutoSlider, BrandMark, SocialIcon, Toast
 ├── content/                       # Centralized Zod-validated content layer
 │   ├── profile.ts                 # Bio, role cycle, expertise, languages, CV path
@@ -138,8 +143,8 @@ src/
 │   ├── credentials.ts             # Verified certificates & achievements
 │   ├── socials.ts                 # Contact & social directory
 │   └── schema.ts                  # Zod validation schemas
-├── hooks/                         # useTheme, useReducedMotion, usePointerFine, useLoopIndex
-└── lib/                           # gsap, jsonLd, katanaGeometry, smoothScrollTo, audio preload/playback, cn, loop
+├── hooks/                         # useTheme, usePalette, useReducedMotion, usePointerFine, useLoopIndex
+└── lib/                           # gsap, palettes, jsonLd, katanaGeometry, smoothScrollTo, audio preload/playback, cn, loop
 tests/
 ├── unit/                          # Vitest schema, security & loop math tests
 └── e2e/                           # Playwright desktop-1440 & mobile-360 E2E suite

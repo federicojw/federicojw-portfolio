@@ -29,6 +29,8 @@
   --accent-soft: rgb(139 13 26 / 0.13);
   --accent-glow: rgb(139 13 26 / 0.36);
   --accent-foreground: #f5f2ed;
+  --accent-rgb: 139, 13, 26;
+  --accent-bright-rgb: 217, 38, 56;
   --navbar-bg: rgb(251 249 246 / 0.96);
 
   /* Semantic */
@@ -82,10 +84,376 @@
   --accent-soft: rgb(139 13 26 / 0.32);
   --accent-glow: rgb(168 18 34 / 0.62);
   --accent-foreground: #f5f2ed;
+  --accent-rgb: 139, 13, 26;
+  --accent-bright-rgb: 217, 38, 56;
   --navbar-bg: rgb(11 11 11 / 0.96);
 
   --success: #30d158;
   --warning: #ff9f0a;
+}
+
+/* =========================================================================
+   Curated Color Palettes (switched via data-palette="..." on <html>)
+   ========================================================================= */
+
+/* 1. Zir Electric Blue (#03195B / #0B2CB1 / #1951FC / #3781FC / #CBE9FD) */
+[data-palette="zir-blue"] {
+  --bg: #f1f7fe;
+  --bg-elevated: #fafdff;
+  --surface: rgb(3 25 91 / 0.05);
+  --surface-hover: rgb(3 25 91 / 0.095);
+  --material: rgb(250 253 255 / 0.88);
+  --hairline: rgb(3 25 91 / 0.14);
+  --hairline-strong: rgb(3 25 91 / 0.26);
+  --silk-horizon: #dbeafe;
+  --text: #03195b;
+  --text-muted: #183270;
+  --text-faint: #466094;
+  --accent: #0b2cb1;
+  --accent-text: #0b2cb1;
+  --accent-soft: rgb(25 81 252 / 0.13);
+  --accent-glow: rgb(25 81 252 / 0.36);
+  --accent-foreground: #f5f9ff;
+  --accent-rgb: 11, 44, 177;
+  --accent-bright-rgb: 55, 129, 252;
+  --navbar-bg: rgb(250 253 255 / 0.95);
+}
+
+[data-theme="dark"][data-palette="zir-blue"] {
+  --bg: #04091a;
+  --bg-elevated: #081230;
+  --surface: rgb(203 233 253 / 0.065);
+  --surface-hover: rgb(203 233 253 / 0.12);
+  --material: rgb(8 18 48 / 0.82);
+  --hairline: rgb(203 233 253 / 0.15);
+  --hairline-strong: rgb(203 233 253 / 0.28);
+  --silk-horizon: #0b1f5c;
+  --text: #edf6ff;
+  --text-muted: #cbe9fd;
+  --text-faint: #88aed6;
+  --accent: #1951fc;
+  --accent-text: #599eff;
+  --accent-soft: rgb(25 81 252 / 0.3);
+  --accent-glow: rgb(55 129 252 / 0.6);
+  --accent-foreground: #f5f9ff;
+  --accent-rgb: 25, 81, 252;
+  --accent-bright-rgb: 89, 158, 255;
+  --navbar-bg: rgb(4 9 26 / 0.95);
+}
+
+/* 2. Velvet Scarlet (Luminous Glassmorphic Red) */
+[data-palette="velvet-scarlet"] {
+  --bg: #fdf4f5;
+  --bg-elevated: #fffafa;
+  --surface: rgb(28 6 10 / 0.048);
+  --surface-hover: rgb(28 6 10 / 0.09);
+  --material: rgb(255 250 250 / 0.88);
+  --hairline: rgb(28 6 10 / 0.14);
+  --hairline-strong: rgb(28 6 10 / 0.25);
+  --silk-horizon: #f8dfe3;
+  --text: #1c060a;
+  --text-muted: #45151e;
+  --text-faint: #753d47;
+  --accent: #b80f2a;
+  --accent-text: #b80f2a;
+  --accent-soft: rgb(200 16 46 / 0.13);
+  --accent-glow: rgb(200 16 46 / 0.38);
+  --accent-foreground: #ffffff;
+  --accent-rgb: 200, 16, 46;
+  --accent-bright-rgb: 255, 59, 92;
+  --navbar-bg: rgb(255 250 250 / 0.96);
+}
+
+[data-theme="dark"][data-palette="velvet-scarlet"] {
+  --bg: #0d0305;
+  --bg-elevated: #1a060a;
+  --surface: rgb(255 245 246 / 0.065);
+  --surface-hover: rgb(255 245 246 / 0.12);
+  --material: rgb(26 6 10 / 0.82);
+  --hairline: rgb(255 245 246 / 0.15);
+  --hairline-strong: rgb(255 245 246 / 0.27);
+  --silk-horizon: #330812;
+  --text: #fff5f6;
+  --text-muted: #f0d7dc;
+  --text-faint: #bd9ca3;
+  --accent: #c8102e;
+  --accent-text: #ff4769;
+  --accent-soft: rgb(200 16 46 / 0.34);
+  --accent-glow: rgb(255 59 92 / 0.62);
+  --accent-foreground: #ffffff;
+  --accent-rgb: 200, 16, 46;
+  --accent-bright-rgb: 255, 71, 105;
+  --navbar-bg: rgb(13 3 5 / 0.95);
+}
+
+/* 3. Berry Rose (#800021 / #881144 / #C24366 / #FF69B4 / #FFE4D8) */
+[data-palette="berry-rose"] {
+  --bg: #fff5f7;
+  --bg-elevated: #fffbfc;
+  --surface: rgb(42 4 20 / 0.048);
+  --surface-hover: rgb(42 4 20 / 0.09);
+  --material: rgb(255 251 252 / 0.88);
+  --hairline: rgb(42 4 20 / 0.14);
+  --hairline-strong: rgb(42 4 20 / 0.25);
+  --silk-horizon: #fde2e8;
+  --text: #2a0414;
+  --text-muted: #591632;
+  --text-faint: #874762;
+  --accent: #881144;
+  --accent-text: #881144;
+  --accent-soft: rgb(194 67 102 / 0.15);
+  --accent-glow: rgb(194 67 102 / 0.38);
+  --accent-foreground: #fff5f7;
+  --accent-rgb: 136, 17, 68;
+  --accent-bright-rgb: 194, 67, 102;
+  --navbar-bg: rgb(255 251 252 / 0.96);
+}
+
+[data-theme="dark"][data-palette="berry-rose"] {
+  --bg: #11040a;
+  --bg-elevated: #1d0812;
+  --surface: rgb(255 228 216 / 0.065);
+  --surface-hover: rgb(255 228 216 / 0.12);
+  --material: rgb(29 8 18 / 0.82);
+  --hairline: rgb(255 228 216 / 0.15);
+  --hairline-strong: rgb(255 228 216 / 0.27);
+  --silk-horizon: #38091e;
+  --text: #fff0f4;
+  --text-muted: #f5d2df;
+  --text-faint: #c498aa;
+  --accent: #b8295c;
+  --accent-text: #ff77ad;
+  --accent-soft: rgb(194 67 102 / 0.32);
+  --accent-glow: rgb(255 105 180 / 0.52);
+  --accent-foreground: #ffffff;
+  --accent-rgb: 184, 41, 92;
+  --accent-bright-rgb: 255, 119, 173;
+  --navbar-bg: rgb(17 4 10 / 0.95);
+}
+
+/* 4. Ocean Frost (#0A1931 / #1A3D63 / #4A7FA7 / #B3CFE5 / #F6FAFD) */
+[data-palette="ocean-frost"] {
+  --bg: #f6fafd;
+  --bg-elevated: #ffffff;
+  --surface: rgb(10 25 49 / 0.048);
+  --surface-hover: rgb(10 25 49 / 0.09);
+  --material: rgb(255 255 255 / 0.88);
+  --hairline: rgb(10 25 49 / 0.14);
+  --hairline-strong: rgb(10 25 49 / 0.25);
+  --silk-horizon: #d8e8f5;
+  --text: #0a1931;
+  --text-muted: #1a3d63;
+  --text-faint: #4a6b8a;
+  --accent: #1a3d63;
+  --accent-text: #1a3d63;
+  --accent-soft: rgb(74 127 167 / 0.16);
+  --accent-glow: rgb(74 127 167 / 0.38);
+  --accent-foreground: #f6fafd;
+  --accent-rgb: 26, 61, 99;
+  --accent-bright-rgb: 74, 127, 167;
+  --navbar-bg: rgb(255 255 255 / 0.96);
+}
+
+[data-theme="dark"][data-palette="ocean-frost"] {
+  --bg: #071224;
+  --bg-elevated: #0d1f3a;
+  --surface: rgb(246 250 253 / 0.065);
+  --surface-hover: rgb(246 250 253 / 0.12);
+  --material: rgb(13 31 58 / 0.82);
+  --hairline: rgb(179 207 229 / 0.16);
+  --hairline-strong: rgb(179 207 229 / 0.28);
+  --silk-horizon: #132c4f;
+  --text: #f6fafd;
+  --text-muted: #cfe1f0;
+  --text-faint: #8eb0cc;
+  --accent: #3a75a6;
+  --accent-text: #7cc0f2;
+  --accent-soft: rgb(74 127 167 / 0.32);
+  --accent-glow: rgb(124 192 242 / 0.5);
+  --accent-foreground: #f6fafd;
+  --accent-rgb: 58, 117, 166;
+  --accent-bright-rgb: 124, 192, 242;
+  --navbar-bg: rgb(7 18 36 / 0.95);
+}
+
+/* 5. Monochrome Stealth (Pure Matte Black, Graphite & Brushed Silver) */
+[data-palette="monochrome"] {
+  --bg: #f7f7f7;
+  --bg-elevated: #ffffff;
+  --surface: rgb(8 8 8 / 0.048);
+  --surface-hover: rgb(8 8 8 / 0.095);
+  --material: rgb(255 255 255 / 0.88);
+  --hairline: rgb(8 8 8 / 0.14);
+  --hairline-strong: rgb(8 8 8 / 0.26);
+  --silk-horizon: #e4e4e7;
+  --text: #080808;
+  --text-muted: #27272a;
+  --text-faint: #52525b;
+  --accent: #18181b;
+  --accent-text: #18181b;
+  --accent-soft: rgb(24 24 27 / 0.11);
+  --accent-glow: rgb(24 24 27 / 0.26);
+  --accent-foreground: #fafafa;
+  --accent-rgb: 24, 24, 27;
+  --accent-bright-rgb: 82, 82, 91;
+  --navbar-bg: rgb(255 255 255 / 0.96);
+}
+
+[data-theme="dark"][data-palette="monochrome"] {
+  --bg: #080808;
+  --bg-elevated: #121212;
+  --surface: rgb(250 250 250 / 0.06);
+  --surface-hover: rgb(250 250 250 / 0.115);
+  --material: rgb(18 18 18 / 0.82);
+  --hairline: rgb(250 250 250 / 0.14);
+  --hairline-strong: rgb(250 250 250 / 0.26);
+  --silk-horizon: #1a1a1c;
+  --text: #fafafa;
+  --text-muted: #d4d4d8;
+  --text-faint: #9898a0;
+  --accent: #e4e4e7;
+  --accent-text: #ffffff;
+  --accent-soft: rgb(228 228 231 / 0.16);
+  --accent-glow: rgb(255 255 255 / 0.34);
+  --accent-foreground: #080808;
+  --accent-rgb: 212, 212, 216;
+  --accent-bright-rgb: 255, 255, 255;
+  --navbar-bg: rgb(8 8 8 / 0.96);
+}
+
+/* 6. Caesar Burgundy (#000000 / #6D001A / #FFFFFF) */
+[data-palette="burgundy"] {
+  --bg: #ffffff;
+  --bg-elevated: #f9f7f8;
+  --surface: rgb(0 0 0 / 0.045);
+  --surface-hover: rgb(0 0 0 / 0.088);
+  --material: rgb(255 255 255 / 0.9);
+  --hairline: rgb(0 0 0 / 0.14);
+  --hairline-strong: rgb(0 0 0 / 0.26);
+  --silk-horizon: #ede9ea;
+  --text: #000000;
+  --text-muted: #262626;
+  --text-faint: #525252;
+  --accent: #6d001a;
+  --accent-text: #6d001a;
+  --accent-soft: rgb(109 0 26 / 0.12);
+  --accent-glow: rgb(109 0 26 / 0.36);
+  --accent-foreground: #ffffff;
+  --accent-rgb: 109, 0, 26;
+  --accent-bright-rgb: 196, 30, 68;
+  --navbar-bg: rgb(255 255 255 / 0.96);
+}
+
+[data-theme="dark"][data-palette="burgundy"] {
+  --bg: #000000;
+  --bg-elevated: #0d0507;
+  --surface: rgb(255 255 255 / 0.06);
+  --surface-hover: rgb(255 255 255 / 0.115);
+  --material: rgb(13 5 7 / 0.84);
+  --hairline: rgb(255 255 255 / 0.14);
+  --hairline-strong: rgb(255 255 255 / 0.26);
+  --silk-horizon: #1f050b;
+  --text: #ffffff;
+  --text-muted: #e4e4e7;
+  --text-faint: #a1a1aa;
+  --accent: #6d001a;
+  --accent-text: #e6395c;
+  --accent-soft: rgb(109 0 26 / 0.36);
+  --accent-glow: rgb(179 20 56 / 0.62);
+  --accent-foreground: #ffffff;
+  --accent-rgb: 109, 0, 26;
+  --accent-bright-rgb: 230, 57, 92;
+  --navbar-bg: rgb(0 0 0 / 0.96);
+}
+
+/* 7. Elan Crimson & Silver (#2C0107 / #550416 / #C42759 / #D8D6D7 / #797878) */
+[data-palette="elan-crimson"] {
+  --bg: #f5f3f4;
+  --bg-elevated: #fcfbfb;
+  --surface: rgb(44 1 7 / 0.048);
+  --surface-hover: rgb(44 1 7 / 0.09);
+  --material: rgb(252 251 251 / 0.88);
+  --hairline: rgb(44 1 7 / 0.14);
+  --hairline-strong: rgb(44 1 7 / 0.25);
+  --silk-horizon: #e6dfe1;
+  --text: #2c0107;
+  --text-muted: #550416;
+  --text-faint: #736669;
+  --accent: #c42759;
+  --accent-text: #9e1b46;
+  --accent-soft: rgb(196 39 89 / 0.14);
+  --accent-glow: rgb(196 39 89 / 0.36);
+  --accent-foreground: #ffffff;
+  --accent-rgb: 196, 39, 89;
+  --accent-bright-rgb: 240, 84, 134;
+  --navbar-bg: rgb(252 251 251 / 0.96);
+}
+
+[data-theme="dark"][data-palette="elan-crimson"] {
+  --bg: #0f0407;
+  --bg-elevated: #1c080d;
+  --surface: rgb(216 214 215 / 0.065);
+  --surface-hover: rgb(216 214 215 / 0.12);
+  --material: rgb(28 8 13 / 0.82);
+  --hairline: rgb(216 214 215 / 0.15);
+  --hairline-strong: rgb(216 214 215 / 0.27);
+  --silk-horizon: #330812;
+  --text: #e6e4e5;
+  --text-muted: #c8c6c7;
+  --text-faint: #989697;
+  --accent: #c42759;
+  --accent-text: #f05486;
+  --accent-soft: rgb(196 39 89 / 0.3);
+  --accent-glow: rgb(240 84 134 / 0.56);
+  --accent-foreground: #ffffff;
+  --accent-rgb: 196, 39, 89;
+  --accent-bright-rgb: 240, 84, 134;
+  --navbar-bg: rgb(15 4 7 / 0.95);
+}
+
+/* 8. Nordic Slate (#06141B / #11212D / #253745 / #4A5C6A / #9BA8AB / #CCD0CF) */
+[data-palette="nordic-slate"] {
+  --bg: #eff3f4;
+  --bg-elevated: #fafcfc;
+  --surface: rgb(6 20 27 / 0.05);
+  --surface-hover: rgb(6 20 27 / 0.095);
+  --material: rgb(250 252 252 / 0.88);
+  --hairline: rgb(6 20 27 / 0.14);
+  --hairline-strong: rgb(6 20 27 / 0.26);
+  --silk-horizon: #d5dfe2;
+  --text: #06141b;
+  --text-muted: #253745;
+  --text-faint: #4a5c6a;
+  --accent: #253745;
+  --accent-text: #11212d;
+  --accent-soft: rgb(37 55 69 / 0.14);
+  --accent-glow: rgb(74 92 106 / 0.36);
+  --accent-foreground: #f4f8f9;
+  --accent-rgb: 37, 55, 69;
+  --accent-bright-rgb: 74, 107, 125;
+  --navbar-bg: rgb(250 252 252 / 0.96);
+}
+
+[data-theme="dark"][data-palette="nordic-slate"] {
+  --bg: #06141b;
+  --bg-elevated: #11212d;
+  --surface: rgb(204 208 207 / 0.07);
+  --surface-hover: rgb(204 208 207 / 0.13);
+  --material: rgb(17 33 45 / 0.84);
+  --hairline: rgb(204 208 207 / 0.15);
+  --hairline-strong: rgb(204 208 207 / 0.28);
+  --silk-horizon: #1c313f;
+  --text: #e8eeed;
+  --text-muted: #ccd0cf;
+  --text-faint: #9ba8ab;
+  --accent: #4a6b7d;
+  --accent-text: #9ec5d8;
+  --accent-soft: rgb(74 107 125 / 0.34);
+  --accent-glow: rgb(158 197 216 / 0.45);
+  --accent-foreground: #f4f8f9;
+  --accent-rgb: 74, 107, 125;
+  --accent-bright-rgb: 158, 197, 216;
+  --navbar-bg: rgb(6 20 27 / 0.95);
 }
 
 /* Backup Accent Preset: Blue (enable via data-accent="blue" on <html>) */

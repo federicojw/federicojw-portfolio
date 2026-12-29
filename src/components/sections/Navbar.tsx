@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { HoverSwapText } from '@/components/motion/HoverSwapText';
 import { useRouteTransition } from '@/components/system/RouteTransition';
+import { ThemePicker } from '@/components/system/ThemePicker';
 import { ThemeToggle } from '@/components/system/ThemeToggle';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { IconButton } from '@/components/ui/IconButton';
@@ -211,6 +212,7 @@ export function Navbar() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
+            <ThemePicker />
             <ThemeToggle className="h-10 w-10" />
             <IconButton
               label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}

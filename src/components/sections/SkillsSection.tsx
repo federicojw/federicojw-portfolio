@@ -23,7 +23,7 @@ const DIRECTIONAL_VECTORS = [
 const GROUP_META: Record<string, { subtitle: string; icon: 'layers' | 'server' | 'wrench' | 'cpu' }> =
   {
     'Frontend & Mobile': {
-      subtitle: 'Responsive web interfaces, smooth motion, and cross-platform apps',
+      subtitle: 'Responsive web interfaces, smooth motion, and Flutter mobile apps',
       icon: 'layers',
     },
     'Backend & Database': {
@@ -200,7 +200,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                     className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-400 group-hover/skill:opacity-100"
                     style={{
                       background:
-                        'radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(168, 18, 34, 0.22) 0%, rgba(139, 13, 26, 0.08) 42%, transparent 72%)',
+                        'radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(var(--accent-bright-rgb), 0.22) 0%, rgba(var(--accent-rgb), 0.08) 42%, transparent 72%)',
                     }}
                   />
 

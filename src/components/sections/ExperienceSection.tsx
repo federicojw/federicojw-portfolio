@@ -321,7 +321,7 @@ export function ExperienceSection({ experiences, categories }: ExperienceSection
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-400 group-hover/exp:opacity-100"
                   style={{
                     background:
-                      'radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(168, 18, 34, 0.22) 0%, rgba(139, 13, 26, 0.08) 42%, transparent 72%)',
+                      'radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(var(--accent-bright-rgb), 0.22) 0%, rgba(var(--accent-rgb), 0.08) 42%, transparent 72%)',
                   }}
                 />
                 <div
@@ -361,7 +361,7 @@ export function ExperienceSection({ experiences, categories }: ExperienceSection
                       className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-400 group-hover/exp:opacity-100"
                       style={{
                         background:
-                          'radial-gradient(400px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(168, 18, 34, 0.22) 0%, rgba(139, 13, 26, 0.08) 42%, transparent 72%)',
+                          'radial-gradient(400px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(var(--accent-bright-rgb), 0.22) 0%, rgba(var(--accent-rgb), 0.08) 42%, transparent 72%)',
                       }}
                     />
 
