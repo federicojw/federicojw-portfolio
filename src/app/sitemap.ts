@@ -3,7 +3,7 @@ import { projects } from '@/content';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://federicojw.my.id';
+const SITE_URL = 'https://www.federicojw.my.id';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

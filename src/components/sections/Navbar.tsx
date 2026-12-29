@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLenis } from 'lenis/react';
 import {
@@ -171,9 +172,9 @@ export function Navbar() {
           className="navbar-surface flex h-14 items-center justify-between rounded-pill px-3 pl-4 md:h-16 md:px-4 md:pl-5"
         >
           {/* Brand */}
-          <a
-            href="#home"
-            onClick={(e) => handleAnchorClick(e, '#home', 'home')}
+          <Link
+            href="/#home"
+            onClick={(e) => handleAnchorClick(e, '/#home', 'home')}
             className="group flex items-center gap-2.5 text-text"
           >
             <BrandMark size={26} />
@@ -181,7 +182,7 @@ export function Navbar() {
               text={profile.brand}
               className="font-display text-xs font-semibold tracking-tight sm:text-sm"
             />
-          </a>
+          </Link>
 
           {/* Desktop nav links — clean evenly spaced pills, zero gap-causing dots */}
           <ul className="hidden items-center gap-1 md:flex">

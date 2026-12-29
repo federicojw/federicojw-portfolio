@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://federicojw.my.id/sitemap.xml',
+    sitemap: 'https://www.federicojw.my.id/sitemap.xml',
   };
 }

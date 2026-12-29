@@ -145,7 +145,7 @@ export async function POST(request: Request) {
       to: [toEmail],
       reply_to: normalizedEmail,
       subject: `[federicojw.my.id] ${subject}`,
-      text: `Sender Name: ${normalizedName}\nEmail: ${normalizedEmail}\nSubject: ${subject}\n\nMessage:\n${message}\n\nSent via https://federicojw.my.id`,
+      text: `Sender Name: ${normalizedName}\nEmail: ${normalizedEmail}\nSubject: ${subject}\n\nMessage:\n${message}\n\nSent via https://www.federicojw.my.id`,
       html: `
         <div style="margin:0;padding:32px 16px;background-color:#000000;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
           <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:580px;margin:0 auto;background-color:#0b0b0b;border:1px solid #262626;border-radius:16px;overflow:hidden;">
@@ -155,7 +155,7 @@ export async function POST(request: Request) {
                   <tr>
                     <td style="font-size:15px;font-weight:700;letter-spacing:-0.02em;color:#ffffff;">
                       <span style="display:inline-block;padding:3px 8px;margin-right:10px;border-radius:6px;background-color:#ffffff;color:#0b0b0b;font-size:12px;font-weight:800;letter-spacing:0.06em;">FJ</span>
-                      <a href="https://federicojw.my.id" style="color:#ffffff !important;text-decoration:none !important;">federicojw.my.id</a>
+                      <a href="https://www.federicojw.my.id" style="color:#ffffff !important;text-decoration:none !important;">federicojw.my.id</a>
                     </td>
                   </tr>
                 </table>
@@ -202,7 +202,7 @@ export async function POST(request: Request) {
             </tr>
             <tr>
               <td style="padding:16px 28px;border-top:1px solid #1f1f1f;font-size:11px;color:#8e8e93;">
-                Delivered via <a href="https://federicojw.my.id" style="color:#d4d4d8 !important;text-decoration:none !important;font-weight:600;">federicojw.my.id</a> contact form &middot; Reply directly to respond to ${safeName}.
+                Delivered via <a href="https://www.federicojw.my.id" style="color:#d4d4d8 !important;text-decoration:none !important;font-weight:600;">federicojw.my.id</a> contact form &middot; Reply directly to respond to ${safeName}.
               </td>
             </tr>
           </table>

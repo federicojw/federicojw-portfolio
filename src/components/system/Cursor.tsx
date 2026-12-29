@@ -11,7 +11,6 @@ const INTERACTIVE_SELECTOR = 'a, button, [role="button"], [role="tab"], input, t
  * - Lerp-tracked elastic outer ring that stretches/squishes dynamically along mouse angle
  * - Snappy precision center dot that locks on target
  * - Expands into a crisp glowing halo on interactive hover & pulses on click
- * - Previous diamond preset saved in CursorDiamondPreset.tsx
  */
 export function Cursor() {
   const pointerFine = usePointerFine();

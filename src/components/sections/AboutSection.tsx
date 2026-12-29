@@ -14,7 +14,7 @@ interface AboutSectionProps {
 const FOCUS_META: Record<string, { subtitle: string; icon: 'cpu' | 'layers' | 'mobile' }> = {
   'Software Engineering': { subtitle: 'Systems, algorithms & architecture', icon: 'cpu' },
   'Fullstack Web Development': { subtitle: 'Frontend UI, APIs & databases', icon: 'layers' },
-  'Mobile Development': { subtitle: 'Cross platform Flutter apps', icon: 'mobile' },
+  'Mobile Development': { subtitle: 'Cross-platform Flutter apps', icon: 'mobile' },
 };
 
 function FocusIcon({ kind }: { kind: 'cpu' | 'layers' | 'mobile' }) {

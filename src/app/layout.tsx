@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   ],
   creator: profile.name,
   publisher: profile.name,
-  metadataBase: new URL('https://federicojw.my.id'),
+  metadataBase: new URL('https://www.federicojw.my.id'),
   alternates: {
     canonical: '/',
   },
@@ -62,11 +62,11 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
-  authors: [{ name: profile.name, url: 'https://federicojw.my.id' }],
+  authors: [{ name: profile.name, url: 'https://www.federicojw.my.id' }],
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://federicojw.my.id',
+    url: 'https://www.federicojw.my.id',
     siteName: profile.brand,
     title: `${profile.name} | ${profile.role}`,
     description: profile.metaDescription,

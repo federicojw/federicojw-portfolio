@@ -1,6 +1,6 @@
-# Content Update Guide — `federicojw-portfolio-v2`
+# Content Update Guide — `federicojw-portfolio`
 
-Panduan singkat untuk Fico agar bisa menambah atau mengubah konten portfolio **tanpa menyentuh kode UI/komponen**. Semua konten terpusat di folder `src/content/` dan divalidasi otomatis oleh **Zod** saat build (kalau ada typo URL atau summary kepanjangan, build langsung memberi tahu).
+Panduan singkat untuk Fico agar bisa menambah atau mengubah konten portfolio **tanpa menyentuh kode UI/komponen**. Semua data konten terpusat di folder `src/content/` dan divalidasi otomatis oleh **Zod** saat build & test (kalau ada typo URL atau summary kepanjangan, validasi langsung memberi tahu).
 
 ---
 
@@ -15,7 +15,7 @@ Panduan singkat untuk Fico agar bisa menambah atau mengubah konten portfolio **t
 | Daftar skill per kategori | `src/content/skills.ts` |
 | Pendidikan (BINUS, SMA, GPA) | `src/content/education.ts` |
 | Sertifikat & PDF credentials | `src/content/credentials.ts` |
-| Ganti warna aksen **Merah ↔ Biru** | `src/app/layout.tsx` (`data-accent="red"` → `"blue"`) |
+| Ganti warna aksen **Deep Crimson ↔ Blue** | `src/app/layout.tsx` (`data-accent="red"` → `"blue"`) |
 
 ---
 
@@ -24,11 +24,11 @@ Panduan singkat untuk Fico agar bisa menambah atau mengubah konten portfolio **t
 1. **Siapkan gambar cover** (rasio landscape 16:10 atau 16:9), taruh di:
    - `public/assets/projects/project-004-cover.webp`
    - Tambahan gallery (opsional): `public/assets/projects/project-004-gallery-01.webp`, `...02.webp`
-   - *Tip:* Kalau gambarnya masih `.png`/`.jpg`, kamu juga bisa pakai script `pnpm images` atau convert ke `.webp` agar ringan.
+   - *Tip:* Kalau gambarnya masih `.png`/`.jpg`, jalankan `pnpm images` untuk optimasi ke `.webp`.
 2. **Buka `src/content/projects.ts`**:
    - Sudah tersedia template **`project-004`** dan **`project-005`** dengan `published: false`.
    - Ubah `published: false` → `published: true`.
-   - Isi `slug` (huruf kecil & strip, mis. `'my-awesome-app'`), `title`, `summary` (**maksimal 180 karakter**), `stack`, `cover`, `gallery`, dan `body`.
+   - Isi `slug` (huruf kecil & hyphen, mis. `'my-awesome-app'`), `title`, `summary` (**maksimal 180 karakter**), `stack`, `cover`, `gallery`, dan `body`.
    - Untuk project ke-6 dan seterusnya, cukup **copy-paste satu blok object** `{ id: 'project-006', ... }`.
 3. **Atur tombol link per project (`links`):**
    Kamu bebas pilih tombol mana saja yang muncul — atau kosongkan `links: []` kalau tidak ada link publik:
@@ -56,19 +56,26 @@ Panduan singkat untuk Fico agar bisa menambah atau mengubah konten portfolio **t
 ## 4. Cara Menambah Pengalaman Kerja (Work / Internship)
 
 - Di `src/content/experience.ts`, sudah ada template `exp-work-template` dengan `published: false`.
-- Selama tidak ada item `category: 'work'` yang `published: true`, tab **Work** otomatis disembunyikan.
-- Begitu kamu ubah jadi `published: true` dengan data nyata, tab **Work** langsung muncul otomatis!
-- **Multi-image auto-slider:** masukkan >1 path gambar di array `images: ['/assets/experience/a.webp', '/assets/experience/b.webp']` — otomatis crossfade tiap 4 detik dan pause saat di-hover. Kalau cuma 1 gambar, tampil statis.
+- Selama belum ada item `category: 'work'` yang `published: true`, tab **Work** tetap tampil dengan kartu placeholder *"Work experience coming soon"*.
+- Begitu kamu ubah jadi `published: true` dengan data nyata, kartu placeholder otomatis tergantikan oleh daftar pengalaman kerjamu.
+- **Multi-image auto-slider:** masukkan array object `{ src, caption }` di field `images`:
+  ```ts
+  images: [
+    { src: '/assets/experience/work-01.webp', caption: 'Team demo day' },
+    { src: '/assets/experience/work-02.webp', caption: 'Production launch' },
+  ],
+  ```
+  Jika >1 gambar, slider otomatis crossfade tiap beberapa detik dan pause saat di-hover. Jika 1 gambar, tampil statis.
 
 ---
 
-## 5. Cara Mengganti Warna Aksen (iOS Red ↔ iOS Blue)
+## 5. Cara Mengganti Warna Aksen (Deep Crimson ↔ Blue)
 
 Buka `src/app/layout.tsx`, cari `<html ... data-accent="red">`, lalu ubah menjadi:
 ```tsx
 data-accent="blue"
 ```
-Semua tombol, focus ring, katana glint, dan highlight langsung berubah ke iOS Blue (`#007AFF` light / `#0A84FF` dark) tanpa ubah satu pun komponen!
+Semua tombol, focus ring, katana glint, dan highlight otomatis berpindah dari Deep Crimson (`#8B0D1A`) ke preset Blue (`#007AFF` light / `#0A84FF` dark) tanpa ubah satu pun komponen.
 
 ---
 
@@ -76,10 +83,9 @@ Semua tombol, focus ring, katana glint, dan highlight langsung berubah ke iOS Bl
 
 Jalankan perintah ini di terminal sebelum push/deploy:
 ```bash
-npm test
-npm run typecheck
-npm run lint
-npm run build
-# atau dengan pnpm: pnpm test && pnpm typecheck && pnpm lint && pnpm build
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm build
 ```
 Jika semua hijau, repository siap di-push ke GitHub dan dideploy ke Vercel.

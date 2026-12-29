@@ -20,7 +20,7 @@ import {
 } from '@/content';
 
 /**
- * EternaCloud-style Curtain Reveal Page Composition:
+ * Sticky Curtain-Reveal Page Composition:
  * - Fixed Navbar floats cleanly above both <main> and the revealed ContactFooter
  * - <main> holds the sticky WebGL2 SilkBackground inside a rounded-bottom solid sheet (z-20)
  * - Scrolling past Education smoothly lifts <main> upward, uncovering ContactFooter (sticky bottom-0 z-10)

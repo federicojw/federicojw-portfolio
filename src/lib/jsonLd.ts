@@ -1,6 +1,6 @@
 import { education, profile, skills, socials } from '@/content';
 
-const SITE_URL = 'https://federicojw.my.id';
+const SITE_URL = 'https://www.federicojw.my.id';
 const SAFE_SAME_AS_KINDS = new Set(['github', 'linkedin', 'instagram', 'threads', 'facebook']);
 
 /**

@@ -23,7 +23,7 @@ const DIRECTIONAL_VECTORS = [
 const GROUP_META: Record<string, { subtitle: string; icon: 'layers' | 'server' | 'wrench' | 'cpu' }> =
   {
     'Frontend & Mobile': {
-      subtitle: 'Responsive web interfaces, smooth motion, and cross platform apps',
+      subtitle: 'Responsive web interfaces, smooth motion, and cross-platform apps',
       icon: 'layers',
     },
     'Backend & Database': {

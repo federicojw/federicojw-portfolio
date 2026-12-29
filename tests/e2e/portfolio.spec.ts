@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('federicojw-portfolio-v2 E2E & Polish Verification', () => {
-  test('renders all sections cleanly without console errors, dashes, or horizontal overflow', async ({
+test.describe('federicojw-portfolio E2E & Polish Verification', () => {
+  test('renders all sections cleanly without console errors, em/en-dashes, or horizontal overflow', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -77,15 +77,12 @@ test.describe('federicojw-portfolio-v2 E2E & Polish Verification', () => {
       .evaluate((el) => getComputedStyle(el).resize);
     expect(textareaResize).toBe('none');
 
-    // Global zero-dash/hyphen guard on visible prose (date ranges like "2025 - Present" are explicitly allowed)
+    // Global em/en-dash guard on visible prose (standard English hyphens & date ranges are allowed)
     const visibleProse = await page.evaluate(() => {
       const ids = ['home', 'work', 'about', 'experience', 'skills', 'learning'];
-      return ids
-        .map((id) => document.getElementById(id)?.innerText ?? '')
-        .join('\n')
-        .replace(/\b(?:[A-Z][a-z]{2}\s)?\d{4}\s-\s(?:[A-Z][a-z]{2}\s)?(?:\d{4}|Present)\b/g, '');
+      return ids.map((id) => document.getElementById(id)?.innerText ?? '').join('\n');
     });
-    expect(visibleProse).not.toMatch(/[-–—]/);
+    expect(visibleProse).not.toMatch(/[–—]/);
 
     expect(errors).toEqual([]);
   });
