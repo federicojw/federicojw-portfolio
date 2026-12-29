@@ -331,11 +331,11 @@ void main() {
 }`;
 
 /**
- * 6. Binary Matrix (Clean GPU Procedural 0 / 1 Code Stream + Cyber EMP Data-Glitch Click Shockwave!)
- * Clicking triggers:
- * - Expanding dual-ring EMP wave (blazing bright core front + trailing saturated accent surge)
- * - Horizontal scanline glitch tears that momentarily shear & displace columns
- * - Rapid high-speed bit-scrambling decryption cascade + radial bloom across all nearby 0/1 glyphs
+ * 6. Binary Matrix (Opsi 4 Combo: CPU Data-Bus "+" Trace + Manhattan Bit-Flip Diamond)
+ * Clicking fires a synchronized two-stage digital choreography (zero smooth circles):
+ * - Stage 1 (Instant): High-speed 4-way CPU data-bus packets race along the clicked row & column (+X/-X/+Y/-Y)
+ * - Stage 2 (Follow-through): Discrete cell-by-cell Manhattan diamond expands behind the bus,
+ *   inverting terminal blocks along the perimeter, flipping 0 <-> 1 bits, and decrypting asynchronously per cell
  */
 const BINARY_MATRIX_FRAGMENT = `${SHARED_GLSL_HEADER}
 float glyphBit(vec2 localUv, float isOne) {
@@ -361,69 +361,97 @@ void main() {
   float aspect = uResolution.x / max(1.0, uResolution.y);
   vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
   vec2 mP = vec2((uMouse.x - 0.5) * aspect, uMouse.y - 0.5);
-  vec2 cP = vec2((uClick.x - 0.5) * aspect, uClick.y - 0.5);
-
-  float cAge = uClick.z;
-  float cActive = (cAge >= 0.0 && cAge < 2.2) ? exp(-cAge * 1.45) : 0.0;
-  float cDist = length(p - cP);
-  float empRadius = max(0.0, cAge) * 1.25;
-
-  // Dual EMP shockwave rings: sharp razor leading edge + wider trailing energy wake
-  float empLead = cActive * exp(-pow((cDist - empRadius) * 24.0, 2.0));
-  float empTrail = cActive * exp(-pow((cDist - max(0.0, empRadius - 0.12)) * 9.0, 2.0));
-  float empFlash = cActive * exp(-cDist * 5.2) * exp(-cAge * 3.8);
-  float empZone = clamp(empLead * 1.4 + empTrail * 0.95 + empFlash * 1.1, 0.0, 1.5);
-
-  // Horizontal cyber-glitch slice displacement inside the passing EMP wave
-  float sliceBand = floor(uv.y * 36.0);
-  float sliceRand = hash21(vec2(sliceBand, floor(uTime * 22.0))) - 0.5;
-  float glitchShift = sliceRand * (empLead * 0.065 + empTrail * 0.025);
-  vec2 glitchedUv = vec2(uv.x + glitchShift, uv.y);
 
   float cols = 42.0;
   float rows = cols / max(0.5, aspect) * 0.78;
-  vec2 gridUv = vec2(glitchedUv.x * cols, (1.0 - glitchedUv.y) * rows);
+  vec2 gridUv = vec2(uv.x * cols, (1.0 - uv.y) * rows);
   vec2 cellId = floor(gridUv);
   vec2 localUv = fract(gridUv);
 
-  // Per-column fall speed (EMP surge temporarily accelerates columns!)
+  // Discrete grid offsets from clicked cell
+  vec2 clickCell = floor(vec2(uClick.x * cols, (1.0 - uClick.y) * rows));
+  float dx = abs(cellId.x - clickCell.x);
+  float dy = abs(cellId.y - clickCell.y);
+  float manhattan = dx + dy;
+  float cellJitter = hash21(cellId + vec2(31.7, 9.1));
+
+  float cAge = uClick.z;
+  float cActive = (cAge >= 0.0 && cAge < 1.85) ? exp(-cAge * 1.48) : 0.0;
+
+  // Stage 1: Fast "+" CPU Data-Bus packets racing along exact clicked row & column
+  float onMainCol = step(dx, 0.5);
+  float onMainRow = step(dy, 0.5);
+  float onMainBus = max(onMainCol, onMainRow);
+  float axisDist = onMainCol > 0.5 ? dy : dx;
+  float busDelta = max(0.0, cAge) * 46.0 - axisDist;
+  float busReached = onMainBus * step(0.0, busDelta);
+  float busHead = busReached * step(busDelta, 2.4) * cActive;
+  float busTrail = busReached * exp(-max(0.0, busDelta - 1.2) * (0.16 + cellJitter * 0.08)) * cActive;
+
+  // Stage 2: Discrete Manhattan Bit-Flip Diamond expanding behind the bus trace
+  float waveAge = max(0.0, cAge - 0.03);
+  float waveDelta = waveAge * 26.0 - manhattan;
+  float waveReached = step(0.0, waveDelta) * step(manhattan, 18.0) * step(0.03, cAge);
+  float diamondLead = waveReached * step(waveDelta, 1.8 + cellJitter * 0.65) * cActive;
+  float diamondWake = waveReached * exp(-max(0.0, waveDelta - 0.8) * (0.28 + cellJitter * 0.24)) * cActive;
+
+  // Instant origin lock pulse on clicked cell
+  float originFlash = step(manhattan, 0.5) * exp(-max(0.0, cAge) * 4.0) * step(0.0, cAge);
+
+  float invertMask = clamp(diamondLead * 1.05 + busHead * 1.1 + originFlash * 1.2, 0.0, 1.0);
+  float wakeCombined = clamp(diamondWake * 0.92 + busTrail * 0.88, 0.0, 1.15);
+  float flipZone = clamp(invertMask + wakeCombined, 0.0, 1.25);
+
+  // Crisp inset terminal cell box + 1px digital hairline border
+  float cellBox = step(0.07, localUv.x) * step(localUv.x, 0.93) * step(0.07, localUv.y) * step(localUv.y, 0.93);
+  float cellBorder = cellBox * (1.0 - step(0.14, localUv.x) * step(localUv.x, 0.86) * step(0.14, localUv.y) * step(localUv.y, 0.86));
+
+  // Per-column Matrix rain (clicked bus column temporarily surges)
   float colSeed = hash21(vec2(cellId.x, 19.37));
   float speed = 1.6 + colSeed * 3.2;
   float streamLen = 9.0 + hash21(vec2(cellId.x, 73.1)) * 12.0;
-  float headY = mod(uTime * speed + colSeed * 40.0 + uScroll * 4.5 + empTrail * 3.5, rows + streamLen);
+  float headY = mod(uTime * speed + colSeed * 40.0 + uScroll * 4.5 + onMainCol * busTrail * 4.0, rows + streamLen);
 
   float distBehindHead = headY - cellId.y;
   float inStream = step(0.0, distBehindHead) * (1.0 - smoothstep(0.0, streamLen, distBehindHead));
   float isLead = exp(-abs(distBehindHead) * 1.8) * step(-0.5, distBehindHead);
 
-  // Rapid high-speed bit-scrambling inside EMP wave & around cursor
+  // Base bit + synchronized discrete bit-flip (0 <-> 1) across bus & diamond
   float mDist = length(p - mP);
   float mGlow = exp(-mDist * 3.2);
-  float scrambleRate = 1.8 + colSeed * 2.0 + mGlow * 4.0 + empZone * 24.0;
-  float tick = floor(uTime * scrambleRate);
-  float isOne = step(0.5, hash21(cellId + vec2(tick * 0.13, colSeed * 7.0)));
+  float baseTick = floor(uTime * (1.8 + colSeed * 2.0 + mGlow * 4.0));
+  float baseBit = step(0.5, hash21(cellId + vec2(baseTick * 0.13, colSeed * 7.0)));
 
-  // EMP also forces brief horizontal cross-beam scanlines through click origin
-  float crossBeam = cActive * exp(-abs(p.y - cP.y) * 58.0) * exp(-abs(p.x - cP.x) * 1.6) * exp(-cAge * 2.5);
+  float clockTick = floor(max(0.0, cAge) * 20.0 + cellJitter * 5.0);
+  float flippedBit = mix(baseBit, 1.0 - baseBit, step(0.38, fract((clockTick + manhattan) * 0.5)));
+  float isOne = mix(baseBit, flippedBit, step(0.16, flipZone));
 
   float glyph = glyphBit(vec2(localUv.x, 1.0 - localUv.y), isOne);
-  float visibility = clamp(inStream * 0.72 + mGlow * 0.55 + empZone * 1.15, 0.0, 1.0);
+  float visibility = clamp(inStream * 0.72 + mGlow * 0.55 + flipZone * 1.15, 0.0, 1.0);
 
   vec3 col;
   if (uLight < 0.5) {
-    vec3 trailCol = mix(uWave * 0.42, uAccentBright, clamp(mGlow * 0.9 + empTrail * 1.1 + isLead * 0.7, 0.0, 1.0));
-    vec3 bitCol = mix(trailCol, uCrest, clamp(isLead * 0.85 + mGlow * 0.35 + empLead * 1.2 + empFlash, 0.0, 1.0));
+    vec3 trailCol = mix(uWave * 0.42, uAccentBright, clamp(mGlow * 0.9 + wakeCombined * 1.15 + isLead * 0.7, 0.0, 1.0));
+    vec3 bitCol = mix(trailCol, uCrest, clamp(isLead * 0.85 + mGlow * 0.35 + wakeCombined * 0.72, 0.0, 1.0));
+
     col = uBg;
-    col += uAccent * (mGlow * 0.14 + empTrail * 0.34 + empFlash * 0.42);
-    col += uAccentBright * (empLead * 0.36 + crossBeam * 0.55);
-    col = mix(col, bitCol, glyph * visibility * (0.85 + empLead * 0.15));
-    col += uCrest * (empLead * 0.24 + crossBeam * 0.35);
+    col += uAccent * (mGlow * 0.14 + wakeCombined * 0.24 * cellBox);
+    col += uAccentBright * ((busTrail * 0.34 + diamondWake * 0.22) * cellBorder);
+    col = mix(col, bitCol, glyph * visibility * 0.88);
+
+    // Inverted terminal block on racing bus heads & expanding diamond perimeter
+    vec3 invBg = mix(uAccent, uAccentBright, 0.74);
+    vec3 invCell = mix(invBg, uBg, glyph);
+    col = mix(col, invCell, invertMask * cellBox * 0.92);
   } else {
-    vec3 bitCol = mix(uWave * 0.65, uAccent, clamp(isLead * 0.85 + mGlow + empZone, 0.0, 1.0));
+    vec3 bitCol = mix(uWave * 0.65, uAccent, clamp(isLead * 0.85 + mGlow + wakeCombined, 0.0, 1.0));
     col = uBg;
-    col = mix(col, mix(uBg, uAccent, 0.24), clamp(empTrail * 0.45 + empFlash * 0.45, 0.0, 0.48));
-    col = mix(col, mix(uBg, uAccentBright, 0.36), clamp(empLead * 0.55 + crossBeam * 0.45, 0.0, 0.55));
-    col = mix(col, bitCol, glyph * visibility * (0.42 + empZone * 0.42));
+    col = mix(col, mix(uBg, uAccent, 0.18), clamp(wakeCombined * 0.52 * cellBox, 0.0, 0.35));
+    col = mix(col, mix(uBg, uAccent, 0.4), clamp((busTrail * 0.58 + diamondWake * 0.45) * cellBorder, 0.0, 0.42));
+    col = mix(col, bitCol, glyph * visibility * (0.42 + flipZone * 0.45));
+
+    vec3 invCell = mix(uAccent, uBg, glyph);
+    col = mix(col, invCell, invertMask * cellBox * 0.78);
   }
 
   outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
