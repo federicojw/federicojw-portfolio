@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/projects/personal-portfolio-v1",
+      "destination": "/projects/personal-portfolio",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

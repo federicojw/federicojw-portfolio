@@ -46,7 +46,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 'project-002',
-    slug: 'personal-portfolio-v1',
+    slug: 'personal-portfolio',
     published: true,
     order: 2,
     title: 'Personal Portfolio Website',
