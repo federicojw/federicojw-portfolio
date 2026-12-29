@@ -3,6 +3,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const OUT_PATH = path.join(process.cwd(), 'public', 'assets', 'og', 'og-default.png');
+const FAVICON_SVG_PATH = path.join(process.cwd(), 'public', 'favicon.svg');
 const PROJECT_003_COVER = path.join(
   process.cwd(),
   'public',
@@ -10,6 +11,37 @@ const PROJECT_003_COVER = path.join(
   'projects',
   'project-003-cover.webp',
 );
+
+/**
+ * Packs PNG buffers into a standard multi-size Windows/Browser .ico binary (PNG-in-ICO format,
+ * supported by all modern browsers and Googlebot favicon crawler).
+ */
+function buildIcoFromPngs(entries: Array<{ size: number; png: Buffer }>): Buffer {
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0); // reserved
+  header.writeUInt16LE(1, 2); // type 1 = ICO
+  header.writeUInt16LE(entries.length, 4);
+
+  const dirSize = entries.length * 16;
+  const dirs: Buffer[] = [];
+  let offset = 6 + dirSize;
+
+  for (const { size, png } of entries) {
+    const dir = Buffer.alloc(16);
+    dir.writeUInt8(size >= 256 ? 0 : size, 0);
+    dir.writeUInt8(size >= 256 ? 0 : size, 1);
+    dir.writeUInt8(0, 2);
+    dir.writeUInt8(0, 3);
+    dir.writeUInt16LE(1, 4);
+    dir.writeUInt16LE(32, 6);
+    dir.writeUInt32LE(png.length, 8);
+    dir.writeUInt32LE(offset, 12);
+    dirs.push(dir);
+    offset += png.length;
+  }
+
+  return Buffer.concat([header, ...dirs, ...entries.map((e) => e.png)]);
+}
 
 const project003Svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
   <defs>
@@ -131,6 +163,27 @@ async function main() {
     .toFile(PROJECT_003_COVER);
   const p3 = await fs.stat(PROJECT_003_COVER);
   console.log(`[webp] ${PROJECT_003_COVER} (${(p3.size / 1024).toFixed(1)} KB)`);
+
+  // Generate Google-friendly PNG & ICO favicons + iOS Apple Touch Icon from public/favicon.svg
+  const faviconSvg = await fs.readFile(FAVICON_SVG_PATH);
+  const publicDir = path.join(process.cwd(), 'public');
+
+  const png32 = await sharp(faviconSvg, { density: 384 }).resize(32, 32).png().toBuffer();
+  const png48 = await sharp(faviconSvg, { density: 384 }).resize(48, 48).png().toBuffer();
+  const png180 = await sharp(faviconSvg, { density: 384 }).resize(180, 180).png().toBuffer();
+  const png192 = await sharp(faviconSvg, { density: 384 }).resize(192, 192).png().toBuffer();
+  const icoBuffer = buildIcoFromPngs([
+    { size: 32, png: png32 },
+    { size: 48, png: png48 },
+  ]);
+
+  await Promise.all([
+    fs.writeFile(path.join(publicDir, 'icon-48.png'), png48),
+    fs.writeFile(path.join(publicDir, 'icon-192.png'), png192),
+    fs.writeFile(path.join(publicDir, 'apple-icon.png'), png180),
+    fs.writeFile(path.join(publicDir, 'favicon.ico'), icoBuffer),
+  ]);
+  console.log('[icons] generated favicon.ico, icon-48.png, icon-192.png, apple-icon.png');
 }
 
 main().catch((err) => {
