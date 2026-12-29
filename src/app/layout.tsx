@@ -117,6 +117,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       data-palette="default"
+      data-bg="silk"
       data-accent="red"
       className={`${unbounded.variable} ${poppins.variable}`}
       suppressHydrationWarning

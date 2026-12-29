@@ -1,25 +1,38 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Palette } from 'lucide-react';
+import { Check, ChevronDown, Layers, Palette } from 'lucide-react';
+import {
+  applyBackgroundToDom,
+  BACKGROUND_OPTIONS,
+  getBackgroundById,
+  useBackground,
+  type BackgroundVariant,
+} from '@/hooks/useBackground';
 import { usePalette } from '@/hooks/usePalette';
 import { cn } from '@/lib/cn';
 import { applyPaletteToDom, getPaletteById, PALETTES, type PaletteId } from '@/lib/palettes';
+
+type PickerTab = 'colors' | 'canvas';
 
 interface ThemePickerProps {
   className?: string;
 }
 
 /**
- * Staggered Dropdown Color Theme Picker:
- * - Zero native scrollbar; all 9 curated palettes fit cleanly in one concentric 16px/10px frame
- * - Staggered cascade intro (`20ms` per row) paired with a crisp, unified fold-up outro (0 lag/hang)
- * - Every visit, browser refresh, and route navigation auto-shuffles cleanly (anti-repeat)
+ * Unified Theme & Canvas Staggered Dropdown (9 Colors x 9 Canvases):
+ * - Clean segmented tabs without noisy tags: `Colors (9)` & `Canvas (9)`
+ * - Both palettes and backgrounds auto-shuffle on visit, refresh, and route change
+ * - Manual selection triggers a katana slash mid-cut swap
  */
 export function ThemePicker({ className }: ThemePickerProps) {
   const activePaletteId = usePalette();
   const activePalette = getPaletteById(activePaletteId);
+  const activeBgId = useBackground();
+  const activeBg = getBackgroundById(activeBgId);
+
   const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<PickerTab>('colors');
   const containerRef = useRef<HTMLDivElement>(null);
   const swapTimerRef = useRef<number | undefined>(undefined);
 
@@ -27,7 +40,6 @@ export function ThemePicker({ className }: ThemePickerProps) {
     return () => window.clearTimeout(swapTimerRef.current);
   }, []);
 
-  // Close dropdown on outside click or Escape key
   useEffect(() => {
     if (!open) return;
 
@@ -48,10 +60,7 @@ export function ThemePicker({ className }: ThemePickerProps) {
     };
   }, [open]);
 
-  const applyWithKatana = (nextId: PaletteId) => {
-    setOpen(false);
-    if (nextId === activePaletteId) return;
-
+  const runKatanaSwap = (applyFn: () => void) => {
     const root = document.documentElement;
     const isReduced =
       root.getAttribute('data-motion') === 'reduced' ||
@@ -60,12 +69,24 @@ export function ThemePicker({ className }: ThemePickerProps) {
     window.clearTimeout(swapTimerRef.current);
 
     if (isReduced) {
-      applyPaletteToDom(nextId);
+      applyFn();
       return;
     }
 
-    window.dispatchEvent(new CustomEvent('fjw:theme-slash', { detail: { palette: nextId } }));
-    swapTimerRef.current = window.setTimeout(() => applyPaletteToDom(nextId), 95);
+    window.dispatchEvent(new CustomEvent('fjw:theme-slash'));
+    swapTimerRef.current = window.setTimeout(applyFn, 95);
+  };
+
+  const applyPaletteWithKatana = (nextId: PaletteId) => {
+    setOpen(false);
+    if (nextId === activePaletteId) return;
+    runKatanaSwap(() => applyPaletteToDom(nextId));
+  };
+
+  const applyBackgroundWithKatana = (nextBg: BackgroundVariant) => {
+    setOpen(false);
+    if (nextBg === activeBgId) return;
+    runKatanaSwap(() => applyBackgroundToDom(nextBg));
   };
 
   return (
@@ -74,9 +95,9 @@ export function ThemePicker({ className }: ThemePickerProps) {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-label={`Select color theme (current: ${activePalette.name})`}
-        title={`Theme: ${activePalette.name}`}
+        aria-haspopup="dialog"
+        aria-label={`Customize theme and background (current: ${activePalette.name}, ${activeBg.label})`}
+        title={`Theme: ${activePalette.name} · Canvas: ${activeBg.label}`}
         className={cn(
           'material-glass group relative inline-flex h-10 cursor-pointer items-center gap-2 rounded-pill px-3 text-xs font-medium text-text',
           'transition-[transform,border-color,color,box-shadow] duration-250 ease-[var(--ease-ios)]',
@@ -115,97 +136,189 @@ export function ThemePicker({ className }: ThemePickerProps) {
       <div
         aria-hidden={!open}
         className={cn(
-          'absolute right-0 top-[calc(100%+18px)] z-[80] w-[276px] origin-top-right will-change-transform sm:w-[292px]',
+          'absolute right-0 top-[calc(100%+18px)] z-[80] w-[280px] origin-top-right will-change-transform sm:w-[296px]',
           open
             ? 'pointer-events-auto translate-y-0 scale-100 opacity-100 transition-[opacity,transform] duration-260 ease-[var(--ease-out)]'
             : 'pointer-events-none -translate-y-2.5 scale-[0.95] opacity-0 transition-[opacity,transform] duration-180 ease-[var(--ease-ios)]',
         )}
       >
         <div
-          role="listbox"
-          aria-label="Color theme palettes"
+          role="dialog"
+          aria-label="Theme and background selector"
           data-lenis-prevent
           className="navbar-surface max-h-[min(82svh,580px)] overflow-y-auto rounded-[16px] p-2.5 shadow-[0_28px_70px_-14px_rgba(0,0,0,0.75)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {/* Minimal Header */}
-          <div className="mb-1.5 flex items-center justify-between border-b border-hairline px-2 pb-2 pt-0.5">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-text-faint">
-              Color Theme
-            </span>
-            <span className="text-[10.5px] font-medium text-accent-text">{activePalette.name}</span>
+          {/* Segmented Tab Switcher: Colors (9) | Canvas (9) */}
+          <div
+            role="tablist"
+            aria-label="Appearance category"
+            className="mb-2 grid grid-cols-2 gap-1 rounded-[11px] border border-hairline bg-surface p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'colors'}
+              tabIndex={open ? 0 : -1}
+              onClick={() => setTab('colors')}
+              className={cn(
+                'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[11px] font-semibold transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-ios)]',
+                tab === 'colors'
+                  ? 'bg-accent text-accent-foreground shadow-xs'
+                  : 'text-text-muted hover:text-text',
+              )}
+            >
+              <Palette size={12} strokeWidth={2} aria-hidden="true" />
+              <span>Colors</span>
+              <span className="opacity-75">({PALETTES.length})</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'canvas'}
+              tabIndex={open ? 0 : -1}
+              onClick={() => setTab('canvas')}
+              className={cn(
+                'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[11px] font-semibold transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-ios)]',
+                tab === 'canvas'
+                  ? 'bg-accent text-accent-foreground shadow-xs'
+                  : 'text-text-muted hover:text-text',
+              )}
+            >
+              <Layers size={12} strokeWidth={2} aria-hidden="true" />
+              <span>Canvas</span>
+              <span className="opacity-75">({BACKGROUND_OPTIONS.length})</span>
+            </button>
           </div>
 
-          <ul className="flex flex-col gap-1">
-            {PALETTES.map((item, idx) => {
-              const isSelected = item.id === activePaletteId;
+          {tab === 'colors' ? (
+            <ul role="listbox" aria-label="Color palettes" className="flex flex-col gap-1">
+              {PALETTES.map((item, idx) => {
+                const isSelected = item.id === activePaletteId;
 
-              return (
-                <li
-                  key={item.id}
-                  style={{
-                    transitionDelay: open ? `${idx * 20}ms` : '0ms',
-                  }}
-                  className={cn(
-                    open
-                      ? 'translate-y-0 opacity-100 transition-[transform,opacity] duration-220 ease-[var(--ease-out)]'
-                      : '-translate-y-1 opacity-0 transition-[transform,opacity] duration-140 ease-[var(--ease-ios)]',
-                  )}
-                >
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={isSelected}
-                    tabIndex={open ? 0 : -1}
-                    onClick={() => applyWithKatana(item.id)}
+                return (
+                  <li
+                    key={item.id}
+                    style={{
+                      transitionDelay: open ? `${idx * 18}ms` : '0ms',
+                    }}
                     className={cn(
-                      'group/opt relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-[10px] px-2.5 py-1.5 text-left',
-                      'transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-ios)] active:scale-[0.98]',
-                      isSelected
-                        ? 'bg-accent-soft text-text shadow-[inset_0_0_0_1px_var(--accent)]'
-                        : 'text-text-muted hover:bg-surface-hover hover:text-text',
+                      open
+                        ? 'translate-y-0 opacity-100 transition-[transform,opacity] duration-220 ease-[var(--ease-out)]'
+                        : '-translate-y-1 opacity-0 transition-[transform,opacity] duration-140 ease-[var(--ease-ios)]',
                     )}
                   >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      {/* Crisp 3-Tone Editorial Swatch Chip */}
-                      <span
-                        aria-hidden="true"
-                        className="flex h-6 w-9 shrink-0 overflow-hidden rounded-[6px] border border-hairline-strong shadow-xs transition-transform duration-250 ease-[var(--ease-ios)] group-hover/opt:scale-105"
-                      >
-                        {item.swatches.map((hex, swatchIdx) => (
-                          <span
-                            key={swatchIdx}
-                            className="h-full flex-1"
-                            style={{ backgroundColor: hex }}
-                          />
-                        ))}
-                      </span>
-
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold leading-tight text-text">
-                          {item.name}
-                        </p>
-                        <p className="truncate text-[10.5px] leading-tight text-text-faint">
-                          {item.subtitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span
-                      aria-hidden="true"
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      tabIndex={open ? 0 : -1}
+                      onClick={() => applyPaletteWithKatana(item.id)}
                       className={cn(
-                        'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-[transform,opacity,background-color] duration-200',
+                        'group/opt relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-[10px] px-2.5 py-1.5 text-left',
+                        'transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-ios)] active:scale-[0.98]',
                         isSelected
-                          ? 'scale-100 bg-accent text-accent-foreground opacity-100'
-                          : 'scale-75 opacity-0',
+                          ? 'bg-accent-soft text-text shadow-[inset_0_0_0_1px_var(--accent)]'
+                          : 'text-text-muted hover:bg-surface-hover hover:text-text',
                       )}
                     >
-                      <Check size={10} strokeWidth={2.7} />
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="flex h-6 w-9 shrink-0 overflow-hidden rounded-[6px] border border-hairline-strong shadow-xs transition-transform duration-250 ease-[var(--ease-ios)] group-hover/opt:scale-105"
+                        >
+                          {item.swatches.map((hex, swatchIdx) => (
+                            <span
+                              key={swatchIdx}
+                              className="h-full flex-1"
+                              style={{ backgroundColor: hex }}
+                            />
+                          ))}
+                        </span>
+
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-semibold leading-tight text-text">
+                            {item.name}
+                          </p>
+                          <p className="truncate text-[10.5px] leading-tight text-text-faint">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-[transform,opacity,background-color] duration-200',
+                          isSelected
+                            ? 'scale-100 bg-accent text-accent-foreground opacity-100'
+                            : 'scale-75 opacity-0',
+                        )}
+                      >
+                        <Check size={10} strokeWidth={2.7} />
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <ul role="listbox" aria-label="Interactive backgrounds" className="flex flex-col gap-1">
+              {BACKGROUND_OPTIONS.map((bg, idx) => {
+                const isSelected = bg.id === activeBgId;
+
+                return (
+                  <li
+                    key={bg.id}
+                    style={{
+                      transitionDelay: open ? `${idx * 18}ms` : '0ms',
+                    }}
+                    className={cn(
+                      open
+                        ? 'translate-y-0 opacity-100 transition-[transform,opacity] duration-220 ease-[var(--ease-out)]'
+                        : '-translate-y-1 opacity-0 transition-[transform,opacity] duration-140 ease-[var(--ease-ios)]',
+                    )}
+                  >
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      tabIndex={open ? 0 : -1}
+                      onClick={() => applyBackgroundWithKatana(bg.id)}
+                      className={cn(
+                        'group/opt relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-[10px] px-2.5 py-1.5 text-left',
+                        'transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-ios)] active:scale-[0.98]',
+                        isSelected
+                          ? 'bg-accent-soft text-text shadow-[inset_0_0_0_1px_var(--accent)]'
+                          : 'text-text-muted hover:bg-surface-hover hover:text-text',
+                      )}
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold leading-tight text-text">
+                          {bg.label}
+                        </p>
+                        <p className="mt-0.5 truncate text-[10.5px] leading-tight text-text-faint">
+                          {bg.subtitle}
+                        </p>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-[transform,opacity,background-color] duration-200',
+                          isSelected
+                            ? 'scale-100 bg-accent text-accent-foreground opacity-100'
+                            : 'scale-75 opacity-0',
+                        )}
+                      >
+                        <Check size={10} strokeWidth={2.7} />
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
       </div>
     </div>

@@ -17,7 +17,7 @@
 </p>
 
 <p>
-  Dynamic 9-palette dark & light theme engine with seamless anti-repeat auto-shuffle, custom raw WebGL2 shaders, unified 60fps GSAP + Lenis motion, and verified custom-domain email delivery via Resend.
+  Dynamic 9-palette × 9-canvas dark & light theme engine with seamless anti-repeat auto-shuffle, custom raw WebGL2 shaders & interactive Canvas simulations, unified 60fps GSAP + Lenis motion, and verified custom-domain email delivery via Resend.
 </p>
 
 <br />
@@ -54,11 +54,12 @@
 
 This repository powers **[www.federicojw.my.id](https://www.federicojw.my.id)** — the personal developer portfolio of **Federico Justian Wijono (Fico)**, Master of Computer Science (Master Track) student at BINUS University focusing on **Software Engineering**, **Fullstack Web**, and **Mobile Development**.
 
-### Color Tokens & 9 Curated Theme Palettes
+### Color Tokens, 9 Curated Palettes & 9 Interactive Canvases
 
-Built on a full CSS custom-property token architecture (`--bg`, `--bg-elevated`, `--text`, `--accent`, `--accent-text`, `--accent-rgb`, `--accent-bright-rgb`, plus synced WebGL2 shader uniforms) supporting **9 Dark & Light palettes**:
+Built on a full CSS custom-property token architecture (`--bg`, `--bg-elevated`, `--text`, `--accent`, `--accent-text`, `--accent-rgb`, `--accent-bright-rgb`, plus synced WebGL2 & Canvas2D uniforms) supporting **9 Dark & Light Color Palettes** × **9 Interactive Backgrounds** (**162 unique Dark/Light combinations**):
 
-`Crimson Obsidian` · `Zir Electric Blue` · `Velvet Scarlet` · `Berry Rose` · `Ocean Frost` · `Monochrome Stealth` · `Caesar Burgundy` · `Elan Crimson` · `Nordic Slate`
+- **9 Palettes (`Colors` tab):** `Crimson Obsidian` · `Zir Electric Blue` · `Velvet Scarlet` · `Berry Rose` · `Ocean Frost` · `Monochrome Stealth` · `Caesar Burgundy` · `Elan Crimson` · `Nordic Slate`
+- **9 Interactive Canvases (`Canvas` tab):** `Silk Waves` · `Mesh Halo` · `Topo Contours` · `Ripple Grid` · `Plasma Ribbon` · `Liquid Orbs` · `Binary Matrix` · `Game of Life` · `Gravity Swarm`
 
 | Base Token (`Crimson Obsidian`) | Dark Mode | Light Mode | Role |
 | :--- | :---: | :---: | :--- |
@@ -76,10 +77,10 @@ Built on a full CSS custom-property token architecture (`--bg`, `--bg-elevated`,
 
 ## Key Features & Motion
 
-- **Dynamic 9-Palette Theme Engine & Seamless Auto-Shuffle:** Anti-repeat palette shuffle runs pre-paint on every visit and refresh (`theme-init.js`) and swaps behind sealed diagonal curtains on route transitions (`RouteTransition`) with zero flash or double slashes, paired with a staggered `Theme` dropdown picker in the Navbar that morphs WebGL2 shaders, katana beams, spotlights, and buttons in unison.
-- **Corner-to-Corner Diagonal Katana Slashes:** GPU-composited Top-Right → Bottom-Left katana beams paired with synchronized katana audio across initial preloader, `/projects/[slug]` route transitions, palette selections, and Dark ↔ Light mode switches.
-- **Laser-Scanner Role Switcher:** Animated Hero role dot that sweeps left-to-right erasing the active title, pops in a silent accent shockwave + micro-spark burst, and reveals the next role cleanly.
-- **Raw WebGL2 SilkWaves & Constellation Canvases:** Custom GLSL SilkWaves shader with mouse POV parallax & click ripples behind `<main>`, paired with an interactive Constellation node canvas behind Contact — both dynamically synced to the active theme and palette.
+- **Dynamic 9-Palette × 9-Canvas Theme Engine & Seamless Auto-Shuffle:** Anti-repeat shuffle for both color palettes and interactive backgrounds runs pre-paint on every visit and refresh (`theme-init.js`) and swaps behind sealed diagonal curtains on route transitions (`RouteTransition`) with zero flash or double slashes, paired with a unified `Theme` dropdown (`Colors (9)` & `Canvas (9)` tabs) that morphs shaders, katana beams, spotlights, and buttons in unison.
+- **9 Interactive WebGL2 & Canvas2D Backgrounds (+ Constellation Contact):** Custom zero-dependency GLSL shaders (`Silk Waves`, `Mesh Halo`, `Topo Contours`, `Ripple Grid`, `Plasma Ribbon`, cursor-merging `Liquid Orbs`, and `Binary Matrix` with cyber EMP glitch click shockwaves) alongside stateful 60fps Canvas simulations (playable Conway's `Game of Life` where hover paints cells & click spawns bursts, and `Gravity Swarm` orbital particles) — all synced to every Dark & Light palette, plus an interactive Constellation node canvas behind Contact.
+- **Corner-to-Corner Diagonal Katana Slashes:** GPU-composited Top-Right → Bottom-Left katana beams paired with synchronized katana audio across initial preloader, `/projects/[slug]` route transitions, palette/canvas selections, and Dark ↔ Light mode switches.
+- **Laser-Scanner Role Switcher:** Animated Hero role dot that sweeps left-to-right erasing the active title, detonates in a vivid theme-aware silent shockwave + glowing flash + 10-spark burst, and reveals the next role cleanly.
 - **Tactile Micro-Interactions:**
   - Dual-layer katana sweep + specular glint + label swap on primary CTAs
   - Cursor-origin accent splash on secondary buttons, chips, and filter tabs
@@ -98,7 +99,7 @@ Built on a full CSS custom-property token architecture (`--bg`, `--bg-elevated`,
 | **Unified Single Ticker** | Lenis (`autoRaf: false`), GSAP `ScrollTrigger`, and `SilkBackground` WebGL2 run in lockstep on one `gsap.ticker` loop — zero competing `requestAnimationFrame` tearing. |
 | **Smart GPU Budgeting** | `SilkBackground` renders at `0.72×` internal resolution (~48% fewer fragment pixels, upscaled bilinearly) and both WebGL2 canvases auto-pause via `IntersectionObserver` when offscreen or hidden. |
 | **Zero-Reflow Scroll Spy** | `Navbar` caches section offsets on mount/resize/tab-switch, evaluates in `requestAnimationFrame`, updates React state only on section change, and pauses URL updates during route transitions. |
-| **Zero-Flash Theme & Palette Switch** | Pre-hydration `theme-init.js` initializes Dark/Light mode and anti-repeat shuffled `data-palette` before first paint; live swaps run atomically mid-katana slash with zero wildcard `* { transition }` repaint storms. |
+| **Zero-Flash Theme & Canvas Engine** | Pre-hydration `theme-init.js` initializes Dark/Light mode plus anti-repeat shuffled `data-palette` and `data-bg` before first paint; live swaps run atomically mid-katana slash with zero wildcard `* { transition }` repaint storms. |
 | **Native Curtain Clip** | CSS `overflow: clip` on `<main>` replaces heavy full-page `clip-path` raster masks while keeping `position: sticky` active. |
 | **Isolated Transform Layers** | Hero ScrollTrigger outro and pointer parallax run on nested isolated wrapper refs so portrait frames never conflict or jitter. |
 
@@ -132,7 +133,7 @@ src/
 │   ├── motion/                    # SmoothScroll, Reveal, SplitReveal, Magnetic, HoverSwapText
 │   ├── project/                   # ProjectCarousel & dynamic ProjectLinks
 │   ├── sections/                  # Navbar, Hero, Work, About, Experience, Skills, Learning, ContactFooter
-│   ├── system/                    # Loader, RouteTransition, ThemePicker, ThemeToggle, ThemeSlashEffect, Silk & Constellation WebGL2, Cursor
+│   ├── system/                    # Loader, RouteTransition, ThemePicker, ThemeToggle, ThemeSlashEffect, BackgroundCanvas, Silk/Shader/InteractiveCanvas/Constellation, Cursor
 │   └── ui/                        # Button (katana & cursor-splash), Chip, AutoSlider, BrandMark, SocialIcon, Toast
 ├── content/                       # Centralized Zod-validated content layer
 │   ├── profile.ts                 # Bio, role cycle, expertise, languages, CV path
@@ -143,7 +144,7 @@ src/
 │   ├── credentials.ts             # Verified certificates & achievements
 │   ├── socials.ts                 # Contact & social directory
 │   └── schema.ts                  # Zod validation schemas
-├── hooks/                         # useTheme, usePalette, useReducedMotion, usePointerFine, useLoopIndex
+├── hooks/                         # useTheme, usePalette, useBackground, useReducedMotion, usePointerFine, useLoopIndex
 └── lib/                           # gsap, palettes, jsonLd, katanaGeometry, smoothScrollTo, audio preload/playback, cn, loop
 tests/
 ├── unit/                          # Vitest schema, security & loop math tests

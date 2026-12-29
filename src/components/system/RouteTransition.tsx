@@ -13,6 +13,7 @@ import {
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLenis } from 'lenis/react';
+import { shuffleBackgroundOnDom } from '@/hooks/useBackground';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { playKatanaSring } from '@/lib/audio';
 import { ensureGsapPlugins, gsap, ScrollTrigger } from '@/lib/gsap';
@@ -181,9 +182,10 @@ export function TransitionProvider({ children }: TransitionProviderProps) {
     let frame2 = 0;
     const frame1 = window.requestAnimationFrame(() => {
       frame2 = window.requestAnimationFrame(() => {
-        // Swap to a fresh shuffled palette while the diagonal curtains still seal 100% of the screen
-        // -> zero flash, zero double-slash, katana blade opens directly in the new theme!
+        // Swap to a fresh shuffled palette & canvas while the diagonal curtains still seal 100% of the screen
+        // -> zero flash, zero double-slash, katana blade opens directly in the new mood!
         shufflePaletteOnDom();
+        shuffleBackgroundOnDom();
         ScrollTrigger.refresh();
         scrollToPendingHash();
         runReveal();
@@ -207,6 +209,7 @@ export function TransitionProvider({ children }: TransitionProviderProps) {
     // Also shuffle cleanly on browser Back/Forward navigation that bypasses TransitionLink
     if (didChangePath && !isTransitioningRef.current) {
       shufflePaletteOnDom();
+      shuffleBackgroundOnDom();
     }
 
     return undefined;
@@ -228,6 +231,7 @@ export function TransitionProvider({ children }: TransitionProviderProps) {
       if (reducedMotion || targetPath === pathname) {
         if (targetPath !== pathname) {
           shufflePaletteOnDom();
+          shuffleBackgroundOnDom();
         }
         router.push(href);
         return;

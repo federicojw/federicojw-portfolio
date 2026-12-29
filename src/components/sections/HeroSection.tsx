@@ -142,7 +142,9 @@ export function HeroSection({ profile, heroSocials }: HeroSectionProps) {
         textEl.textContent = roles[0]!;
         gsap.set(textEl, { clipPath: 'inset(0 0% 0 0)' });
 
+        const flashEl = burstEl?.querySelector<HTMLElement>('[data-boom-flash]') ?? null;
         const ringEl = burstEl?.querySelector<HTMLElement>('[data-boom-ring]') ?? null;
+        const ringOuterEl = burstEl?.querySelector<HTMLElement>('[data-boom-ring-outer]') ?? null;
         const sparkEls = burstEl
           ? Array.from(burstEl.querySelectorAll<HTMLElement>('[data-boom-spark]'))
           : [];
@@ -177,14 +179,16 @@ export function HeroSection({ profile, heroSocials }: HeroSectionProps) {
               },
               '<',
             )
-            // 2. Silent mini BOOM burst right at the end of the sweep!
+            // 2. Vivid silent theme-aware BOOM burst right at the end of the sweep!
             .call(() => {
               if (burstEl) gsap.set(burstEl, { x: sweepX });
-              if (ringEl) gsap.set(ringEl, { scale: 0.25, opacity: 0.95 });
-              sparkEls.forEach((el) => gsap.set(el, { x: 0, y: 0, scale: 1, opacity: 1 }));
+              if (flashEl) gsap.set(flashEl, { scale: 0.35, opacity: 1 });
+              if (ringEl) gsap.set(ringEl, { scale: 0.3, opacity: 1 });
+              if (ringOuterEl) gsap.set(ringOuterEl, { scale: 0.25, opacity: 0.9 });
+              sparkEls.forEach((el) => gsap.set(el, { x: 0, y: 0, scale: 1.15, opacity: 1 }));
             })
             .to(dotEl, {
-              scale: 1.6,
+              scale: 1.85,
               duration: 0.08,
               ease: 'power2.out',
             })
@@ -195,23 +199,49 @@ export function HeroSection({ profile, heroSocials }: HeroSectionProps) {
               ease: 'power3.in',
             });
 
-          if (ringEl) {
+          if (flashEl) {
             scannerTl.to(
-              ringEl,
+              flashEl,
               {
-                scale: 2.8,
+                scale: 3.4,
                 opacity: 0,
-                duration: 0.36,
+                duration: 0.34,
                 ease: 'expo.out',
               },
               '<',
             );
           }
 
+          if (ringEl) {
+            scannerTl.to(
+              ringEl,
+              {
+                scale: 4.2,
+                opacity: 0,
+                duration: 0.42,
+                ease: 'expo.out',
+              },
+              '<',
+            );
+          }
+
+          if (ringOuterEl) {
+            scannerTl.to(
+              ringOuterEl,
+              {
+                scale: 5.0,
+                opacity: 0,
+                duration: 0.48,
+                ease: 'expo.out',
+              },
+              '<+0.04',
+            );
+          }
+
           if (sparkEls.length > 0) {
             sparkEls.forEach((spark, idx) => {
-              const angle = (idx / sparkEls.length) * Math.PI * 2 + 0.35;
-              const dist = idx % 2 === 0 ? 22 : 16;
+              const angle = (idx / sparkEls.length) * Math.PI * 2 + 0.28;
+              const dist = idx % 2 === 0 ? 38 : 26;
               scannerTl?.to(
                 spark,
                 {
@@ -219,7 +249,7 @@ export function HeroSection({ profile, heroSocials }: HeroSectionProps) {
                   y: Math.sin(angle) * dist,
                   scale: 0,
                   opacity: 0,
-                  duration: 0.36,
+                  duration: 0.44,
                   ease: 'expo.out',
                 },
                 '<',
@@ -347,21 +377,45 @@ export function HeroSection({ profile, heroSocials }: HeroSectionProps) {
             className="relative mt-5 inline-flex items-center gap-3.5 py-1"
             aria-label={`Role: ${profile.role}`}
           >
-            {/* Silent mini crimson shockwave + 6 radial micro-sparks */}
+            {/* Vivid theme-aware silent shockwave + glowing flash + 10 radial sparks */}
             <span
               ref={roleBurstRef}
               aria-hidden="true"
               className="pointer-events-none absolute left-1.5 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 will-change-transform"
             >
               <span
-                data-boom-ring
-                className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent opacity-0 will-change-transform"
+                data-boom-flash
+                className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 will-change-transform"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(var(--accent-bright-rgb), 0.95) 0%, rgba(var(--accent-rgb), 0.72) 48%, transparent 76%)',
+                }}
               />
-              {[0, 1, 2, 3, 4, 5].map((idx) => (
+              <span
+                data-boom-ring
+                className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 opacity-0 will-change-transform"
+                style={{
+                  borderColor: 'rgb(var(--accent-bright-rgb))',
+                  boxShadow: '0 0 18px 3px rgba(var(--accent-bright-rgb), 0.72)',
+                }}
+              />
+              <span
+                data-boom-ring-outer
+                className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-accent opacity-0 will-change-transform"
+                style={{
+                  boxShadow: '0 0 14px 2px var(--accent-glow)',
+                }}
+              />
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((idx) => (
                 <span
                   key={idx}
                   data-boom-spark
-                  className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-text opacity-0 will-change-transform"
+                  className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 will-change-transform"
+                  style={{
+                    backgroundColor:
+                      idx % 2 === 0 ? 'rgb(var(--accent-bright-rgb))' : 'var(--accent)',
+                    boxShadow: '0 0 10px 1px rgba(var(--accent-bright-rgb), 0.9)',
+                  }}
                 />
               ))}
             </span>

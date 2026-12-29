@@ -7,7 +7,7 @@ import { SplitReveal } from '@/components/motion/SplitReveal';
 import { ProjectLinks } from '@/components/project/ProjectLinks';
 import { Navbar } from '@/components/sections/Navbar';
 import { TransitionLink } from '@/components/system/RouteTransition';
-import { SilkBackground } from '@/components/system/SilkBackground';
+import { BackgroundCanvas } from '@/components/system/BackgroundCanvas';
 import { AutoSlider } from '@/components/ui/AutoSlider';
 import { Chip } from '@/components/ui/Chip';
 import { getProjectBySlug, projects } from '@/content';
@@ -63,7 +63,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <SilkBackground />
+      <BackgroundCanvas />
       {/* Identical Shared Navbar as Main Page — automatically highlights Projects */}
       <Navbar />
 

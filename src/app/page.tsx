@@ -6,7 +6,7 @@ import { LearningSection } from '@/components/sections/LearningSection';
 import { Navbar } from '@/components/sections/Navbar';
 import { SkillsSection } from '@/components/sections/SkillsSection';
 import { WorkSection } from '@/components/sections/WorkSection';
-import { SilkBackground } from '@/components/system/SilkBackground';
+import { BackgroundCanvas } from '@/components/system/BackgroundCanvas';
 import {
   credentials,
   education,
@@ -34,7 +34,7 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none sticky top-0 z-0 -mb-[100svh] h-[100svh] w-full overflow-hidden rounded-b-[32px] md:rounded-b-[44px]"
         >
-          <SilkBackground className="absolute inset-0" />
+          <BackgroundCanvas className="absolute inset-0" />
         </div>
 
         <div className="relative z-10">
