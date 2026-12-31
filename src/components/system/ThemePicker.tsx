@@ -69,9 +69,9 @@ export function ThemePicker({ className }: ThemePickerProps) {
 
   const runKatanaSwap = (applyFn: () => void) => {
     const root = document.documentElement;
-    const isReduced =
-      root.getAttribute('data-motion') === 'reduced' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Follow explicit in-app motion toggle (`data-motion`), matching useReducedMotion.ts
+    // so Windows "MinAnimate: 0" performance options don't silently suppress the katana slash.
+    const isReduced = root.getAttribute('data-motion') === 'reduced';
 
     window.clearTimeout(swapTimerRef.current);
 

@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ChangeEvent,
   type FormEvent,
   type PointerEvent,
@@ -120,6 +121,10 @@ const BRAND_HOVER: Record<
   },
 };
 
+const noopSubscribe = () => () => {};
+const getClientYear = () => new Date().getFullYear();
+const getServerYear = () => 2027;
+
 /**
  * EternaCloud Curtain Reveal Contact Footer + Lazy-Running WebGL2 Constellation:
  * - Constellation pauses automatically when offscreen for lightweight GPU performance
@@ -142,6 +147,7 @@ export function ContactFooter({ profile, socials }: ContactFooterProps) {
 
   const reducedMotion = useReducedMotion();
   const lenis = useLenis();
+  const copyrightYear = useSyncExternalStore(noopSubscribe, getClientYear, getServerYear);
 
   useEffect(() => {
     return () => window.clearTimeout(toastTimerRef.current);
@@ -663,7 +669,7 @@ export function ContactFooter({ profile, socials }: ContactFooterProps) {
               <div className="flex items-center gap-2.5">
                 <BrandMark size={20} className="text-text" />
                 <span>
-                  © {new Date().getFullYear()} {profile.name}
+                  © {copyrightYear} {profile.name}
                 </span>
               </div>
               <span aria-hidden="true" className="hidden sm:inline">

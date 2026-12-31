@@ -25,9 +25,9 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   const toggle = () => {
     const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
     const root = document.documentElement;
-    const isReduced =
-      root.getAttribute('data-motion') === 'reduced' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Follow explicit in-app motion toggle (`data-motion`), matching useReducedMotion.ts
+    // so Windows "MinAnimate: 0" performance options don't silently suppress the katana slash.
+    const isReduced = root.getAttribute('data-motion') === 'reduced';
 
     window.clearTimeout(flipTimerRef.current);
 
