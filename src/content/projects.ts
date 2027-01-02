@@ -133,23 +133,54 @@ export const projectsData: Project[] = [
   },
   {
     id: 'project-004',
-    slug: 'project-004-template',
-    published: false,
+    slug: 'mulia-anugerah-bike-website',
+    published: true,
     order: 4,
-    title: 'Project 004 Title',
-    category: 'Web Application',
-    projectType: 'Fullstack Web Application',
-    role: 'Software Engineer',
-    summary: 'Short summary (max 180 characters) explaining what this project solves.',
-    stack: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'],
-    cover: '/assets/projects/project-004-cover.webp',
-    gallery: ['/assets/projects/project-004-cover.webp'],
-    links: [
-      { kind: 'demo', label: 'Live Demo', href: 'https://example.com' },
-      { kind: 'github', label: 'GitHub', href: 'https://github.com/federicojw' },
+    title: 'Mulia & Anugerah Bike Website',
+    category: 'Web Development',
+    projectType: 'Digital Catalog & Management System',
+    role: 'Creator & Fullstack Developer',
+    summary:
+      'Bilingual digital catalog and inventory management web app for Mulia & Anugerah Bike in Kuta, Bali with instant search, verified store contacts, and WhatsApp inquiries.',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'PostgreSQL',
+      'Drizzle ORM',
+      'Supabase',
+      'Zod',
+      'Vercel',
     ],
+    cover: '/assets/projects/project-004-cover.webp',
+    gallery: [
+      '/assets/projects/project-004-cover.webp',
+      '/assets/projects/project-004-mobile.webp',
+      '/assets/projects/project-004-desktop-2.webp',
+    ],
+    links: [{ kind: 'demo', label: 'Visit live site', href: 'https://muliabike.vercel.app/' }],
     body: {
-      overview: 'Describe the project goal, audience, and core idea here.',
+      overview:
+        'Official bilingual digital catalog and product management web app built for Mulia Bike and Anugerah Bike, a family bicycle shop serving Kuta, Bali since 1990. Designed for fast mobile browsing and desktop clarity, the platform showcases bikes, electric bikes, spare parts, accessories, repairs, and trade in services while connecting customers directly to verified official WhatsApp, Instagram, and Google Maps channels.',
+      problem:
+        'Local riders and tourists in Bali needed one trusted destination to browse current bike inventory and Rupiah pricing without getting misled by impersonator social media accounts. Store owners also needed a straightforward way to update products, photos, categories, and store policies directly from their phones without complex checkout overhead.',
+      build:
+        'Built with Next.js 16 App Router, React 19, strict TypeScript, Tailwind CSS v4, Drizzle ORM, Supabase PostgreSQL and Storage, and Zod schema validation, deployed to the Singapore Vercel region for low latency across Indonesia. Includes an Indonesian and English experience with automatic server side translation on save for product descriptions, categories, and global terms, typo tolerant partial search with multi category and Rupiah price filtering, live Bali WITA operating status, and a protected management dashboard for owners.',
+      highlights: [
+        'Bilingual Indonesian and English storefront with an animated intro language picker and automatic English translation for catalog descriptions, categories, and store terms.',
+        'Fast catalog experience supporting instant Grid and List switching, typo tolerant partial search, multi category filtering, Rupiah price bounds, multiple sort options, and scroll position restoration.',
+        'Verified store identity hub featuring live Bali WITA operating hours, official Mulia Bike and Anugerah Bike WhatsApp and Instagram channels, an interactive storefront gallery, and Google Maps review highlights.',
+        'Product detail pages with interactive photo lightbox zoom, tabbed descriptions and store terms, related items, and a sticky WhatsApp inquiry bar that prefills the selected product name.',
+        'Mobile friendly owner dashboard supporting multi photo uploads, category management, global terms editing, and self service account credential updates.',
+      ],
+      challenges: [
+        'Minimizing database latency for Indonesian visitors by hosting serverless functions in Singapore alongside managed PostgreSQL and optimizing catalog view and filter transitions for mobile devices.',
+        'Safeguarding catalog mutations and owner workflows with authenticated access control, server side Zod validation, and safe image upload handling.',
+        'Maintaining crisp responsive layouts across desktop and mobile viewports, including Android friendly numeric and text inputs and compact single row mobile catalog controls.',
+      ],
+      outcome:
+        'Live on Vercel at muliabike.vercel.app as the official digital catalog and verified contact hub for Mulia Bike and Anugerah Bike in Kuta, Bali, giving store owners independent inventory control with zero monthly hosting cost.',
     },
   },
   {

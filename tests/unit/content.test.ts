@@ -18,11 +18,12 @@ import { buildSiteJsonLd, serializeJsonLd } from '@/lib/jsonLd';
 const DASH_PATTERN = /[-–—]/;
 
 describe('content layer validation, security & zero-dash rules', () => {
-  it('filters out unpublished projects, exposes all experience categories, and uses clean portfolio slug', () => {
-    expect(projects.length).toBeGreaterThanOrEqual(3);
+  it('filters out unpublished projects, exposes all experience categories, and uses clean project slugs', () => {
+    expect(projects.length).toBeGreaterThanOrEqual(4);
     expect(projects.every((p) => p.published)).toBe(true);
-    expect(projects.some((p) => p.id === 'project-004' || p.id === 'project-005')).toBe(false);
+    expect(projects.some((p) => p.id === 'project-005')).toBe(false);
     expect(projects.some((p) => p.slug === 'personal-portfolio')).toBe(true);
+    expect(projects.some((p) => p.slug === 'mulia-anugerah-bike-website')).toBe(true);
     expect(projects.some((p) => p.slug === 'personal-portfolio-v1')).toBe(false);
 
     expect(experiences.every((e) => e.published)).toBe(true);
