@@ -2,6 +2,7 @@
 
 import type { PointerEvent } from 'react';
 import { Code2, Cpu, Globe, GraduationCap, Layers, Smartphone } from 'lucide-react';
+import { AnimatedGpa } from '@/components/motion/AnimatedGpa';
 import { Reveal } from '@/components/motion/Reveal';
 import { SplitReveal } from '@/components/motion/SplitReveal';
 import type { Education, Profile } from '@/content';
@@ -151,7 +152,7 @@ export function AboutSection({ profile, primaryEducation }: AboutSectionProps) {
                       </dd>
                       {primaryEducation.gpa ? (
                         <dd className="mt-1.5 font-display text-xs font-semibold tracking-wide text-accent-text">
-                          GPA {primaryEducation.gpa}
+                          GPA <AnimatedGpa value={primaryEducation.gpa} />
                         </dd>
                       ) : null}
                     </div>

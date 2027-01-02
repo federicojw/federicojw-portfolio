@@ -1,4 +1,5 @@
 import { ArrowUpRight, Award, BookOpen, Cpu, GraduationCap, Trophy } from 'lucide-react';
+import { AnimatedGpa } from '@/components/motion/AnimatedGpa';
 import { Reveal } from '@/components/motion/Reveal';
 import { SplitReveal } from '@/components/motion/SplitReveal';
 import { Button } from '@/components/ui/Button';
@@ -79,7 +80,7 @@ export function LearningSection({ education, credentials }: LearningSectionProps
                               GPA
                             </span>
                             <span className="font-display text-base font-bold tracking-tight text-text md:text-lg">
-                              {edu.gpa}
+                              <AnimatedGpa value={edu.gpa} />
                             </span>
                           </div>
                         ) : null}
